@@ -1,4 +1,4 @@
-/* م. محمود عزمي - portfolio. GSAP + ScrollTrigger + Lenis + Three.js (hero3d.js) */
+/* Naqsh - portfolio. GSAP + ScrollTrigger + Lenis + Three.js (hero3d.js) */
 (function(){
 gsap.registerPlugin(ScrollTrigger);
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -7,22 +7,20 @@ var isMobile=function(){return innerWidth<=900};
 
 /* ---------- data ---------- */
 var SITES=[
- {k:'cafe',  name:'مقهى ريش',   en:'Café Riche',     sector:'قهوة وتاريخ وسط البلد', desc:'خط زمني بيمشي من 1908 لحد النهاردة، بنص عربي ضخم وصور من قلب المقهى.', tech:['GSAP','ScrollTrigger','Lenis','RTL'], g:'#c0392b'},
- {k:'void',  name:'Voidline',   en:'Voidline',       sector:'استوديو ألعاب',          desc:'سكرول سينمائي بين عوالم اللعبة، عناوين عملاقة وانتقالات بين المشاهد.', tech:['GSAP','ScrollTrigger','Three.js'], g:'#00e5c3'},
  {k:'store', name:'The Storehouse', en:'Storehouse', sector:'متجر ومخزن بمنتجات 3D', desc:'منتجات بتتحرك وتتقلب في مشهد 3D، وسلايدر منتجات سلس.', tech:['Three.js','GSAP','Slider'], g:'#19d3b0'},
- {k:'maison',name:'Maison Orlane', en:'Maison Orlane', sector:'ساعات فاخرة',         desc:'ساعة بتتفكك قدام عينك مع السكرول، وألوان هادية وخطوط راقية.', tech:['Three.js','GSAP','ScrollTrigger'], g:'#d8b98a'},
- {k:'aurelle',name:'Aurelle Atoll', en:'Aurelle Atoll', sector:'منتجع في المالديف',   desc:'يوم كامل على الجزيرة: من الشروق للغروب، والسماء بتتغير مع كل شاشة.', tech:['GSAP','ScrollTrigger','Lenis'], g:'#ff9a62'},
- {k:'seraph',name:'Seraph',     en:'Seraph',         sector:'طيران خاص ويخوت',        desc:'خريطة رحلات حية، لوحة مواعيد، وصور كابينة بتتفتح بالسكرول.', tech:['GSAP','Canvas','ScrollTrigger'], g:'#3a7bff'},
  {k:'dopa',  name:'دوبامينا',   en:'Dopamina',       sector:'كافيه ومنيو بيتقلب',     desc:'هوية جريئة بتتكلم بصوت الزبون، ومنيو كتاب حقيقي بتقلب صفحاته.', tech:['GSAP','Flip-book menu','RTL'], g:'#ff7a1a'},
- {k:'kala',  name:'كلمنتينا',   en:'Kalamantina',    sector:'مخبز وحلويات',            desc:'سفرة كاروهات، عجلة اختيار، وكاروسيل أطباق ثلاثي الأبعاد.', tech:['GSAP','3D carousel','Flip-book menu'], g:'#2e7d4f'},
  {k:'carmen',name:'كارمن',      en:'Carmen',         sector:'مخبز في الإسكندرية',      desc:'افتح البوكس: الكوكيز والحلويات بتطلع من علبة الهدية مع السكرول.', tech:['GSAP','ScrollTrigger','RTL'], g:'#ff77a9'},
- {k:'ebru',  name:'إبرو',       en:'Ebru',           sector:'لاونج في الإسكندرية',     desc:'مجلة فنية بورق الإبرو، مع قائمة بتتكتب قدامك وخريطة متصممة.', tech:['GSAP','ScrollTrigger','RTL'], g:'#8c1d2f'},
+ {k:'swirl', name:'Swirl', en:'Swirl', sector:'قهوة مثلجة', desc:'كوباية قهوة مثلجة بتتحرك وتتفك مع السكرول، وألوان باردة بتفتح النفس.', tech:['GSAP','ScrollTrigger'], g:'#d9a066'},
  {k:'leb',   name:'لبنيرو',     en:'Lebanero',       sector:'مطعم لبناني',             desc:'سفرة بتتفتح بالسكرول وأرقام على شكل أختام ومنيو على شكل كتاب.', tech:['GSAP','Flip-book menu','RTL'], g:'#d9a441'}
 ];
-var N=SITES.length,FR=5,TOTAL=N*FR;
+
+var EN=window.LANG==='en';
+var SEN={store:['The Storehouse','3D products store','Products that move and flip in a 3D scene, with a smooth product slider.'],dopa:['Dopamina','Cafe with a flip-book menu','A bold identity that speaks in the customer\'s voice, and a real book menu you flip through.'],carmen:['Carmen','Bakery in Alexandria','Open the box: cookies and sweets come out of the gift box as you scroll.'],swirl:['Swirl','Iced coffee','An iced coffee cup that moves and unfolds with scroll, in cool colors.'],leb:['Lebanero','Lebanese restaurant','A table that opens with scroll, stamp-style numbers and a book menu.']};
+if(EN)SITES.forEach(function(s){var e=SEN[s.k];s.name=e[0];s.sector=e[1];s.desc=e[2]});
+var N=SITES.length,FR=4,TOTAL=N;
 var TECH=[
- ['HTML','هيكل المواقع'],['CSS','تصميم وحركة'],['JavaScript','التفاعل'],['TypeScript','كود أنضف'],
- ['GSAP','أنيميشن'],['ScrollTrigger','حركة مربوطة بالسكرول'],['Three.js','مشاهد 3D'],['Lenis','سكرول ناعم'],['Docker / DevOps','تشغيل ثابت وآمن']
+ ['HTML','Structure & semantics'],['CSS','Layout, motion & responsive design'],['JavaScript','Interaction & logic'],['TypeScript','Typed, maintainable code'],
+ ['GSAP','Timeline animation'],['ScrollTrigger','Scroll-driven motion'],['Three.js','WebGL 3D scenes']
 ];
 
 /* ---------- smooth scroll ---------- */
@@ -36,7 +34,7 @@ $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){va
 /* ---------- loader ---------- */
 var lc=$('#lc'),lb=$('#lb'),ln=$('.loader-name'),obj={v:0};
 document.body.classList.add('lock');
-gsap.to(obj,{v:100,duration:2.1,ease:'power2.inOut',onUpdate:function(){var v=Math.round(obj.v);lc.textContent=v;lb.style.width=v+'%';ln.style.setProperty('--p',v+'%')},onComplete:intro});
+gsap.to(obj,{v:100,duration:(function(){try{if(sessionStorage.getItem('nq-skip')){sessionStorage.removeItem('nq-skip');return .5}}catch(e){}return 2.1})(),ease:'power2.inOut',onUpdate:function(){var v=Math.round(obj.v);lc.textContent=v;lb.style.width=v+'%';ln.style.setProperty('--p',v+'%')},onComplete:intro});
 function intro(){
   var tl=gsap.timeline({defaults:{ease:'power4.out'}});
   tl.to('#loader',{yPercent:-100,duration:1.1,ease:'power4.inOut'})
@@ -81,9 +79,9 @@ function strip(id,words,dir){
   var tw=gsap.fromTo(el,{x:dir>0?-half:0},{x:dir>0?0:-half,duration:38,ease:'none',repeat:-1});
   lenis.on('scroll',function(e){gsap.to(tw,{timeScale:1+Math.abs(e.velocity)*.25,duration:.3,overwrite:true});gsap.to(tw,{timeScale:1,duration:1.2,delay:.2,overwrite:false})});
 }
-var W1=['Cinematic','GSAP','Three.js','ScrollTrigger','Lenis','Motion','Alexandria','Web design'];
+var W1=['Cinematic','GSAP','Three.js','ScrollTrigger','Motion','Alexandria','Web design'];
 strip('#strip1',W1,-1);
-strip('#strip2',['Let\'s build','Cinematic web','واتساب','Eng. Mahmoud Azmy','GSAP','Three.js'],1);
+strip('#strip2',['Let\'s build','Cinematic web',(EN?'WhatsApp':'واتساب'),'Naqsh','GSAP','Three.js'],1);
 
 /* ---------- manifesto words ---------- */
 (function(){
@@ -107,87 +105,92 @@ $$('.h2').forEach(function(h){gsap.from(h,{yPercent:40,opacity:0,duration:1.2,ea
   });
 })();
 
-/* ---------- SHOWCASE (centerpiece) ---------- */
+/* ---------- SHOWCASE (centerpiece): real site reels ---------- */
 var inWork=false;
 (function(){
-  var screen=$('#screen'),rail=$('#wrail'),pin=$('#workpin'),dev=$('#device'),ph=$('#phscreen');
-  var imgs=[],html='';
-  SITES.forEach(function(s,i){for(var f=0;f<FR;f++){html+='<img alt="'+s.en+' - لقطة '+(f+1)+'" src="img/'+s.k+'-'+f+'.jpg" decoding="async" style="z-index:'+(i*FR+f)+'">'}});
-  screen.innerHTML=html;imgs=$$('img',screen);
-  rail.innerHTML=SITES.map(function(s,i){return '<button aria-label="'+s.en+'" data-i="'+i+'" style="background-image:url(img/'+s.k+'-0.jpg)"></button>'}).join('');
+  var vscreen=$('#vscreen'),rail=$('#wrail'),pin=$('#workpin'),vstack=$('#vstack'),peekl=$('#peekl'),peekr=$('#peekr'),vtime=$('#vtime'),snd=$('#snd');
+  var vids=[],html='';
+  SITES.forEach(function(s,i){html+='<video playsinline muted loop preload="'+(i<2?'auto':'none')+'" poster="img/'+s.k+'-poster.jpg" src="vid/'+s.k+'.mp4" style="z-index:0"></video>'});
+  vscreen.innerHTML=html;vids=$$('video',vscreen);
+  rail.innerHTML=SITES.map(function(s,i){return '<button aria-label="'+s.en+'" data-i="'+i+'" style="background-image:url(img/'+s.k+'-w1.jpg)"></button>'}).join('');
   var btns=$$('button',rail);
   $('#wtot').textContent=String(N).padStart(2,'0');
+  var muted=true;
+  function sndUI(){$('#sndw').style.opacity=muted?0:1;$('#sndx').style.opacity=muted?1:0;}
+  sndUI();
+  snd.addEventListener('click',function(){muted=!muted;vids.forEach(function(v){v.muted=muted});sndUI();if(!muted&&vids[cur])vids[cur].play().catch(function(){})});
 
-  var cur=-1;
+  var cur=-1,zc=1;
+  function play(i){var v=vids[i];if(!v)return;v.muted=muted;var p=v.play();if(p&&p.catch)p.catch(function(){})}
   function setSite(i,instant){
-    if(i===cur)return;var s=SITES[i],dirUp=i>cur;cur=i;
+    if(i===cur)return;var s=SITES[i],dirUp=i>cur,old=cur;cur=i;
     btns.forEach(function(b,j){b.classList.toggle('on',j===i)});
     pin.style.setProperty('--g',s.g);
     $('#wnum').textContent=String(i+1).padStart(2,'0');$('#wghost').textContent=String(i+1).padStart(2,'0');
     $('#wurl').textContent=s.en.toLowerCase().replace(/[^a-z]/g,'')+'.preview';
     var nm=$('#wname');
+    // video swap
+    var nv=vids[i];
+    nv.preload='auto';if(vids[i+1])vids[i+1].preload='auto';
+    nv.style.zIndex=++zc;nv.currentTime=0;play(i);
+    if(instant||old<0){gsap.set(nv,{clipPath:'inset(0% 0 0 0)',scale:1,opacity:1})}
+    else{
+      gsap.killTweensOf(nv);
+      gsap.fromTo(nv,{clipPath:dirUp?'inset(100% 0 0 0)':'inset(0 0 100% 0)',scale:1.18,opacity:1},{clipPath:'inset(0% 0 0 0)',scale:1,duration:.95,ease:'power4.inOut'});
+      var ov=vids[old];setTimeout(function(){if(cur!==old&&ov){ov.pause()}},1000);
+    }
+    vids.forEach(function(v,j){if(j!==i&&j!==old)v.pause()});
+    // text
     if(instant){nm.textContent=s.name;}
     else{
       gsap.killTweensOf([nm,'#wtag','#wsector','#wdesc','#wtech span']);
       gsap.to(nm,{yPercent:dirUp?-110:110,duration:.28,ease:'power2.in',onComplete:function(){nm.textContent=s.name;gsap.fromTo(nm,{yPercent:dirUp?110:-110},{yPercent:0,duration:.7,ease:'power4.out'})}});
     }
-    $('#wtag').textContent='تصميم مفهومي · '+s.en;
+    $('#wtag').textContent=(EN?'Concept design · ':'تصميم مفهومي · ')+s.en;
     $('#wsector').textContent=s.sector;
     $('#wdesc').textContent=s.desc;
     $('#wtech').innerHTML=s.tech.map(function(t){return '<span>'+t+'</span>'}).join('');
     if(!instant){gsap.fromTo(['#wtag','#wsector','#wdesc'],{opacity:0,y:18},{opacity:1,y:0,duration:.7,stagger:.07,delay:.15,ease:'power3.out',overwrite:true});
       gsap.fromTo('#wtech span',{opacity:0,y:12},{opacity:1,y:0,duration:.5,stagger:.05,delay:.3,overwrite:true})}
-    ph.style.backgroundImage='url(img/'+s.k+'-2.jpg)';
+    // side peeks
+    var pl=SITES[(i+N-1)%N],pr=SITES[(i+1)%N];
+    peekl.style.backgroundImage='url(img/'+pl.k+'-poster.jpg)';peekr.style.backgroundImage='url(img/'+pr.k+'-poster.jpg)';
   }
   setSite(0,true);
+  gsap.ticker.add(function(){var v=vids[cur];if(v&&v.duration){vtime.style.transform='scaleX('+(v.currentTime/v.duration).toFixed(4)+')'}});
 
-  var px=0,py=0,tpx=0,tpy=0,G=0,state=[];
+  var px=0,py=0,tpx=0,tpy=0,loc=0,gp=0;
   addEventListener('pointermove',function(e){tpx=e.clientX/innerWidth-.5;tpy=e.clientY/innerHeight-.5});
-  function paint(g){
-    var base=Math.floor(g),fr=g-base;
-    for(var j=0;j<imgs.length;j++){
-      var im=imgs[j],v;
-      if(j<=base){v='inset(0 0 0 0)';sc=1}
-      else if(j===base+1){v='inset(0 0 '+((1-fr)*100).toFixed(2)+'% 0)';var sc=1.12-.12*fr}
-      else{v='inset(0 0 100% 0)';sc=1.12}
-      if(j<=base)sc=1;
-      if(state[j]!==v){im.style.clipPath=v;state[j]=v}
-      var sk='s'+j;if(state[sk]!==sc.toFixed(3)){im.style.transform='scale('+sc.toFixed(3)+')';state[sk]=sc.toFixed(3)}
-    }
-  }
-  var smooth={g:0};
   var st=ScrollTrigger.create({
-    trigger:pin,start:'top top',end:'+='+(N*115)+'%',pin:true,scrub:true,
-    onToggle:function(s){inWork=s.isActive},
+    trigger:pin,start:'top top',end:'+='+(N*85)+'%',pin:true,scrub:true,
+    onToggle:function(s){inWork=s.isActive;if(!s.isActive){vids.forEach(function(v){v.pause()})}else if(cur>=0){play(cur)}},
     onUpdate:function(s){
-      G=s.progress*(TOTAL-1);
-      gsap.to(smooth,{g:G,duration:.45,ease:'power2.out',overwrite:true});
+      gp=s.progress;
       $('#wbar').style.transform='scaleX('+s.progress.toFixed(4)+')';
-      setSite(Math.min(N-1,Math.floor((G+.5)/FR)));
+      var f=Math.min(N-1,Math.floor(s.progress*N));setSite(f);
+      loc=s.progress*N-f;
     }
   });
   gsap.ticker.add(function(){
-    if(!inWork&&smooth.g===G&&!state.init){}
-    paint(smooth.g);
     px+=(tpx-px)*.06;py+=(tpy-py)*.06;
-    var local=((smooth.g)%FR)/FR;
-    var ry=(isMobile()?0:(px*14))+(local-.5)*-10,rx=(isMobile()?0:-py*8)+4;
-    dev.style.transform='rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg)';
+    var mob=isMobile();
+    var ry=(mob?0:px*16)+(loc-.5)*-14,rx=(mob?0:-py*8)+3;
+    vstack.style.transform='rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg)';
+    peekl.style.transform='translateX('+(-loc*30).toFixed(1)+'px) translateZ(-260px) rotateY(32deg) scale(.86)';
+    peekr.style.transform='translateX('+(loc*30).toFixed(1)+'px) translateZ(-260px) rotateY(-32deg) scale(.86)';
   });
-  paint(0);
   btns.forEach(function(b){b.addEventListener('click',function(){
-    var i=+b.dataset.i,p=(i*FR)/(TOTAL-1);
+    var i=+b.dataset.i,p=(i+.02)/N;
     lenis.scrollTo(st.start+(st.end-st.start)*p,{duration:1.6});
   })});
-  // entrance
-  gsap.from('#device',{y:120,opacity:0,scale:.9,duration:1.4,ease:'power4.out',scrollTrigger:{trigger:'#work',start:'top 70%'}});
+  gsap.from('#vstack',{y:120,opacity:0,scale:.9,duration:1.4,ease:'power4.out',scrollTrigger:{trigger:'#work',start:'top 70%'}});
 })();
 
 /* ---------- wall ---------- */
 (function(){
   var rows=$('#wallrows'),h='';
-  var list=[];SITES.forEach(function(s){for(var f=0;f<FR;f++)list.push('img/'+s.k+'-'+f+'.jpg')});
-  var sets=[0,1,2].map(function(r){var a=list.filter(function(_,i){return (i+r)%3===0||r===1&&i%2===0});return a.slice(0).concat(a)});
+  var list=[];SITES.forEach(function(s){for(var f=0;f<4;f++)list.push('img/'+s.k+'-w'+f+'.jpg')});
+  var sets=[0,1,2].map(function(r){var a=list.filter(function(_,i){return (i+r)%3===0});return a.slice(0).concat(a).concat(a)});
   sets.forEach(function(a,r){h+='<div class="wrow" data-r="'+r+'">'+a.map(function(s){return '<img alt="" src="'+s+'">'}).join('')+'</div>'});
   rows.innerHTML=h;
   $$('.wrow').forEach(function(row,i){
@@ -234,4 +237,29 @@ gsap.from('.foot-cta span',{yPercent:100,opacity:0,stagger:.12,duration:1.2,ease
 
 addEventListener('load',function(){ScrollTrigger.refresh()});
 addEventListener('resize',function(){ScrollTrigger.refresh()});
+})();
+
+(function(){var el=document.getElementById('tc');if(!el)return;var t0=performance.now();setInterval(function(){var s=(performance.now()-t0)/1000,f=Math.floor(s*24)%24,ss=Math.floor(s)%60,mm=Math.floor(s/60)%60;var p=function(n){return String(n).padStart(2,'0')};el.textContent='00:'+p(mm)+':'+p(ss)+':'+p(f)},41)})();
+
+(function(){var hw=document.getElementById('hw');if(!hw)return;var W=window.LANG==='en'?['moves','sticks in the mind','sells','stays online','stays secure']:['يتحرك','يتنقش في الدماغ','يبيع','يفضل','يتأمّن'],i=0;
+setInterval(function(){gsap.to(hw,{yPercent:-110,opacity:0,duration:.4,ease:'power2.in',onComplete:function(){i=(i+1)%W.length;hw.textContent=W[i];gsap.fromTo(hw,{yPercent:110,opacity:0},{yPercent:0,opacity:1,duration:.5,ease:'power3.out'})}})},2300)})();
+
+/* ---------- carving ---------- */
+(function(){
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  $$('.carve').forEach(function(s){var p=s.querySelectorAll('path,circle');
+    gsap.fromTo(p,{strokeDashoffset:1},{strokeDashoffset:0,stagger:.1,ease:'none',scrollTrigger:{trigger:s.parentNode,start:'top 85%',end:'bottom 35%',scrub:.8}});
+    gsap.to(s,{rotate:40,ease:'none',scrollTrigger:{trigger:s.parentNode,start:'top bottom',end:'bottom top',scrub:true}})});
+  $$('.chisel').forEach(function(c){gsap.from(c.querySelectorAll('i'),{scaleX:0,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 92%'}});gsap.from(c.querySelector('svg'),{rotate:-180,scale:0,duration:1.2,ease:'back.out(1.6)',scrollTrigger:{trigger:c,start:'top 92%'}})});
+  $$('.h2,.foot-cta,.price').forEach(function(h){h.classList.add('carve-text');ScrollTrigger.create({trigger:h,start:'top 88%',once:true,onEnter:function(){h.classList.add('in')}})});
+})();
+
+/* ---------- toggles ---------- */
+(function(){
+  var EN=window.LANG==='en';var $=function(s){return document.querySelector(s)};
+  var d=document.documentElement;
+  function fx(){var x=window.__hx;if(!x)return;var L=d.dataset.theme==='light';x.fog.color.set(L?0xece9e3:0x0a0a0c);x.pts.color.set(L?0xf2542d:0xffd166);x.wire.color.set(L?0xe8453c:0xff6b4a);x.wire.opacity=L?.5:.3}
+  fx();setTimeout(fx,300);
+  $('#tgtheme').addEventListener('click',function(){var t=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=t;try{localStorage.setItem('nq-theme',t)}catch(e){}fx()});
+  $('#tglang').addEventListener('click',function(){try{localStorage.setItem('nq-lang',EN?'ar':'en');sessionStorage.setItem('nq-skip','1')}catch(e){}location.reload()});
 })();
