@@ -7,9 +7,9 @@ var isMobile=function(){return innerWidth<=900};
 
 /* ---------- data ---------- */
 var SITES=[
- {k:'store', name:'The Storehouse', en:'Storehouse', sector:'متجر ومخزن بمنتجات 3D', desc:'منتجات بتتحرك وتتقلب في مشهد 3D، وسلايدر منتجات سلس.', tech:['Three.js','GSAP','Slider'], g:'#6aa8a0'},
- {k:'dopa',  name:'دوبامينا',   en:'Dopamina',       sector:'كافيه ومنيو بيتقلب',     desc:'هوية جريئة بتتكلم بصوت الزبون، ومنيو كتاب حقيقي بتقلب صفحاته.', tech:['GSAP','Flip-book menu','RTL'], g:'#c28a62'},
- {k:'carmen',name:'كارمن',      en:'Carmen',         sector:'مخبز في الإسكندرية',      desc:'افتح البوكس: الكوكيز والحلويات بتطلع من علبة الهدية مع السكرول.', tech:['GSAP','ScrollTrigger','RTL'], g:'#c99a8a'},
+ {k:'store', name:'The Storehouse', en:'Storehouse', sector:'متجر ومخزن بمنتجات 3D', desc:'منتجات بتتحرك وتتقلب في مشهد 3D، وسلايدر منتجات سلس.', tech:['Three.js','GSAP','Slider'], g:'#7ba3d8'},
+ {k:'dopa',  name:'دوبامينا',   en:'Dopamina',       sector:'كافيه ومنيو بيتقلب',     desc:'هوية جريئة بتتكلم بصوت الزبون، ومنيو كتاب حقيقي بتقلب صفحاته.', tech:['GSAP','Flip-book menu','RTL'], g:'#7aa0dc'},
+ {k:'carmen',name:'كارمن',      en:'Carmen',         sector:'مخبز في الإسكندرية',      desc:'افتح البوكس: الكوكيز والحلويات بتطلع من علبة الهدية مع السكرول.', tech:['GSAP','ScrollTrigger','RTL'], g:'#8fa6c9'},
  {k:'swirl', name:'Swirl', en:'Swirl', sector:'قهوة مثلجة', desc:'كوباية قهوة مثلجة بتتحرك وتتفك مع السكرول، وألوان باردة بتفتح النفس.', tech:['GSAP','ScrollTrigger'], g:'#d9a066'},
  {k:'leb',   name:'لبنيرو',     en:'Lebanero',       sector:'مطعم لبناني',             desc:'سفرة بتتفتح بالسكرول وأرقام على شكل أختام ومنيو على شكل كتاب.', tech:['GSAP','Flip-book menu','RTL'], g:'#d9a441'}
 ];
@@ -258,7 +258,7 @@ setInterval(function(){gsap.to(hw,{yPercent:-110,opacity:0,duration:.4,ease:'pow
 (function(){
   var EN=window.LANG==='en';var $=function(s){return document.querySelector(s)};
   var d=document.documentElement;
-  function fx(){var x=window.__hx;if(!x)return;var L=d.dataset.theme==='light';x.fog.color.set(L?0xece9e3:0x0a0a0c);x.pts.color.set(L?0xb8925a:0xd8bf8c);x.wire.color.set(L?0xe8453c:0xc0805a);x.wire.opacity=L?.5:.3}
+  function fx(){var x=window.__hx;if(!x)return;var L=d.dataset.theme==='light';x.fog.color.set(L?0xece9e3:0x0a0a0c);x.pts.color.set(L?0x4a72b3:0xa8c2ee);x.wire.color.set(L?0xe8453c:0x6f96d6);x.wire.opacity=L?.5:.3}
   fx();setTimeout(fx,300);
   $('#tgtheme').addEventListener('click',function(){var t=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=t;try{localStorage.setItem('nq-theme',t)}catch(e){}fx()});
   $('#tglang').addEventListener('click',function(){try{localStorage.setItem('nq-lang',EN?'ar':'en');sessionStorage.setItem('nq-skip','1')}catch(e){}location.reload()});
