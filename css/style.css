@@ -569,3 +569,4 @@ body{background:var(--ink)}
 .hero-screen.hs-d{display:block;position:absolute;z-index:2;inset:auto;inset-block-start:84px;inset-block-end:28px;inset-inline-end:var(--pad);width:calc(100% - var(--pad)*2 - 520px);height:auto;aspect-ratio:auto;border-radius:14px}
 .hero-screen.hs-m{display:none}}
 @media (max-width:900px){.hero-screen.hs-d{display:none}}
+@media (max-width:900px){.hero-in{margin-top:0!important;padding-top:84px!important}}
