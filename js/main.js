@@ -78,11 +78,10 @@ $$('[data-mag]').forEach(function(el){
 
 /* ---------- marquees ---------- */
 function strip(id,words,dir){
-  var el=$(id),h='';for(var r=0;r<4;r++)words.forEach(function(w){h+='<span>'+w+'</span>'});
-  el.innerHTML=h;
-  var half=el.scrollWidth/2;
-  var tw=gsap.fromTo(el,{x:dir>0?-half:0},{x:dir>0?0:-half,duration:38,ease:'none',repeat:-1});
-  lenis.on('scroll',function(e){gsap.to(tw,{timeScale:1+Math.abs(e.velocity)*.25,duration:.3,overwrite:true});gsap.to(tw,{timeScale:1,duration:1.2,delay:.2,overwrite:false})});
+  var el=$(id),one='';words.forEach(function(w){one+='<span>'+w+'</span>'});
+  var h=one;el.innerHTML=one;
+  while(el.scrollWidth<window.innerWidth*2&&h.length<20000){h+=one;el.innerHTML=h}
+  el.innerHTML=h+h;
 }
 var W1=['Cinematic','GSAP','Three.js','ScrollTrigger','Motion','Alexandria','Web design'];
 strip('#strip1',W1,-1);
