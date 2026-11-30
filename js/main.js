@@ -222,8 +222,8 @@ var inWork=false;
 
 /* ---------- process ---------- */
 (function(){
-  gsap.fromTo('.steps-line',{scaleX:0,transformOrigin:'100% 50%'},{scaleX:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 75%',end:'bottom 70%',scrub:true}});
-  $$('.step').forEach(function(s,i){gsap.from(s,{opacity:0,y:50,duration:.9,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 88%'}})});
+  if(document.querySelector('.steps-line'))gsap.fromTo('.steps-line',{scaleX:0,transformOrigin:'100% 50%'},{scaleX:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 75%',end:'bottom 70%',scrub:true}});
+  
 })();
 
 /* ---------- github rows ---------- */
@@ -269,4 +269,20 @@ setInterval(function(){gsap.to(hw,{yPercent:-110,opacity:0,duration:.4,ease:'pow
     function swap(){d.dataset.theme=t;try{localStorage.setItem('nq-theme',t)}catch(e){}fx();window.dispatchEvent(new Event('nq-theme'))}
     if(document.startViewTransition&&!RM){var r=this.getBoundingClientRect();d.style.setProperty('--vx',(r.left+r.width/2)+'px');d.style.setProperty('--vy',(r.top+r.height/2)+'px');document.startViewTransition(swap)}else swap()});
   $('#tglang').addEventListener('click',function(){try{localStorage.setItem('nq-lang',EN?'ar':'en');sessionStorage.setItem('nq-skip','1')}catch(e){}location.reload()});
+})();
+
+/* v23: process motion graphic: icons draw, rails connect on scroll */
+(function(){
+ var steps=[].slice.call(document.querySelectorAll('.step'));if(!steps.length)return;
+ var still=window.RM||window.LITE||!window.gsap||!window.ScrollTrigger;
+ if(still)return;
+ steps.forEach(function(s,i){
+  var paths=s.querySelectorAll('.dr path,.dr rect'),rail=s.querySelector('.rail');
+  gsap.set(paths,{strokeDashoffset:1});if(rail)gsap.set(rail,{scaleX:0});
+  var tl=gsap.timeline({scrollTrigger:{trigger:s,start:'top 82%'}});
+  tl.from(s.querySelector('.sico'),{scale:.6,opacity:0,duration:.6,ease:'back.out(1.6)'})
+    .to(paths,{strokeDashoffset:0,duration:1.1,ease:'power2.inOut',stagger:.12},'<.1')
+    .from(s.querySelectorAll('span,h4,p'),{y:16,opacity:0,duration:.6,stagger:.1,ease:'power3.out'},'<.3');
+  if(rail)tl.to(rail,{scaleX:1,duration:.9,ease:'power2.inOut'},'<.2');
+ });
 })();
