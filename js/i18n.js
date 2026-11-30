@@ -1,7 +1,7 @@
 /* Naqsh i18n: Arabic is the source markup, English is swapped in before main.js runs */
 (function(){
 var EN={
-'الشغل':'Work','التقنيات':'Stack','عني':'About','العرض':'Offer','كلمني واتساب':'WhatsApp me',
+'تخطّى للمحتوى':'Skip to content','الشغل':'Work','التقنيات':'Stack','عني':'About','العرض':'Offer','كلمني واتساب':'WhatsApp me',
 'موقعك':'Your site','شوف الشغل':'See the work','ابدأ مشروعك':'Start your project',
 'الفكرة':'The idea',
 'الموقع مش صفحات ورا بعض. الموقع مشهد بيتحكي مع كل سكرول. بنصمم كل موقع بهوية لوحده، وبحركة وراها سبب، وبتفاصيل تخلي الزائر يكمّل لآخر شاشة، ويبقى زبون.':'A website is not pages stacked behind each other. It is a scene that unfolds with every scroll. We give every site its own identity, motion with a reason, and details that keep the visitor to the last screen and turn them into a client.',
