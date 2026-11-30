@@ -68,12 +68,32 @@ var d=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').
 (function(){
  if(window.LITE){return}
  function ld(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.body.appendChild(s)}
- function go(){ld('js/thumbs.js?v=18',function(){ld('vendor/hero3d.js?v=18',function(){window.dispatchEvent(new Event('hero3d-ready'));probe()})})}
+ function go(){ld('js/thumbs.js?v=19',function(){ld('vendor/hero3d.js?v=19',function(){window.dispatchEvent(new Event('hero3d-ready'));probe()})})}
  function probe(){var n=0,t0=0,sum=0;function f(t){if(t0){sum+=t-t0;n++}t0=t;if(n<45){requestAnimationFrame(f);return}
    if(sum/n>42){window.LITE=true;d.classList.add('lite')}}
   requestAnimationFrame(f)}
  var ric=window.requestIdleCallback||function(c){setTimeout(c,1200)};
  function when(){ric(go,{timeout:4000})}
  if(document.readyState==='complete')when();else addEventListener('load',when);
+})();
+
+/* 5. hero clip must always show: muted inline autoplay, retry, tap-to-play fallback (iOS Low Power Mode), poster stays visible until playing */
+(function(){
+ var vs=[].slice.call(document.querySelectorAll('.hero-screen video'));if(!vs.length)return;
+ vs.forEach(function(v){
+  v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
+  var box=v.parentElement,btn=document.createElement('button');btn.type='button';btn.className='hs-play';btn.setAttribute('aria-label','Play video');btn.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';btn.hidden=true;box.appendChild(btn);
+  function ok(){btn.hidden=true}
+  function bad(){if(v.paused&&box.offsetParent!==null)btn.hidden=false}
+  function tryPlay(){if(box.offsetParent===null)return;var p=v.play();if(p&&p.then)p.then(ok,function(){setTimeout(bad,300)})}
+  v.addEventListener('playing',ok);v.addEventListener('pause',function(){if(!document.hidden&&box.offsetParent!==null)setTimeout(function(){if(v.paused)bad()},400)});
+  btn.addEventListener('click',function(){tryPlay()});
+  ['touchstart','pointerdown','keydown','scroll'].forEach(function(ev){addEventListener(ev,function once(){if(v.paused)tryPlay();if(!v.paused)removeEventListener(ev,once)},{passive:true})});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting&&v.paused)tryPlay()}).observe(box);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.paused)tryPlay()});
+  v.addEventListener('canplay',function(){if(v.paused)tryPlay()});
+  v.addEventListener('error',function(){bad()});
+  tryPlay();setTimeout(function(){if(v.paused)tryPlay();setTimeout(function(){if(v.paused)bad()},1200)},1500);
+ });
 })();
 })();

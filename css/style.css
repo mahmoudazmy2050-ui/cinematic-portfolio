@@ -674,3 +674,6 @@ html.jsl:not(.rdy) .hero{visibility:hidden}
 html.lite #gl,html.lite .grain,html.lite .w-glow,html.lite .sweep,html.lite .vf{display:none}
 html.lite .sparks i,html.lite .scrollcue i,html.lite .art i{animation:none}
 html.lite .nav.solid,html.lite .tg button{backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero-screen{isolation:isolate}
+.hs-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:1px solid rgba(241,239,232,.5);background:var(--blue-fill);color:var(--on-blue);display:grid;place-items:center;z-index:3;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.hs-play[hidden]{display:none}
