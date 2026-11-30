@@ -68,7 +68,7 @@ var d=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').
 (function(){
  if(window.LITE){return}
  function ld(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.body.appendChild(s)}
- function go(){ld('js/thumbs.js?v=19',function(){ld('vendor/hero3d.js?v=19',function(){window.dispatchEvent(new Event('hero3d-ready'));probe()})})}
+ function go(){ld('js/thumbs.js?v=20',function(){ld('vendor/hero3d.js?v=20',function(){window.dispatchEvent(new Event('hero3d-ready'));probe()})})}
  function probe(){var n=0,t0=0,sum=0;function f(t){if(t0){sum+=t-t0;n++}t0=t;if(n<45){requestAnimationFrame(f);return}
    if(sum/n>42){window.LITE=true;d.classList.add('lite')}}
   requestAnimationFrame(f)}
@@ -95,5 +95,35 @@ var d=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').
   v.addEventListener('error',function(){bad()});
   tryPlay();setTimeout(function(){if(v.paused)tryPlay();setTimeout(function(){if(v.paused)bad()},1200)},1500);
  });
+})();
+
+/* 6. cursor: the khatam star follows the pointer, spins with movement, grows on links, shrinks on press */
+(function(){
+ var cur=document.getElementById('cur');if(!cur||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ var P='M50 0 L61.86 21.36 L85.36 14.64 L78.64 38.14 L100 50 L78.64 61.86 L85.36 85.36 L61.86 78.64 L50 100 L38.14 78.64 L14.64 85.36 L21.36 61.86 L0 50 L21.36 38.14 L14.64 14.64 L38.14 21.36Z';
+ cur.innerHTML='<span class="cs"><svg viewBox="-4 -4 108 108" aria-hidden="true"><g class="r"><path class="f" d="'+P+'"/><path class="o" d="'+P+'"/><circle class="c" cx="50" cy="50" r="5"/></g></svg></span>';
+ var g=cur.querySelector('.r'),ang=0,lx=null,vel=0;
+ addEventListener('pointermove',function(e){if(lx!==null)vel+=(e.clientX-lx)*.35;lx=e.clientX},{passive:true});
+ (function tick(){vel*=.9;ang+=vel*.12+.08;g.setAttribute('transform','rotate('+ang.toFixed(2)+' 50 50)');requestAnimationFrame(tick)})();
+ addEventListener('pointerdown',function(){cur.classList.add('press')});
+ addEventListener('pointerup',function(){cur.classList.remove('press')});
+})();
+
+/* 7. watchdog: if the hero clip is not advancing, reload it, then try the WebM, then show the poster with a play button */
+(function(){
+ var vs=[].slice.call(document.querySelectorAll('.hero-screen video'));
+ vs.forEach(function(v){var box=v.parentElement,tries=0;
+  function stuck(){return box.offsetParent!==null&&!document.hidden&&(v.paused||v.readyState<3)}
+  function check(){if(box.offsetParent===null){setTimeout(check,2500);return}
+   var t0=v.currentTime;setTimeout(function(){
+    if(box.offsetParent===null||document.hidden){check();return}
+    var adv=v.currentTime>t0+.2;
+    if(adv){setTimeout(check,6000);return}
+    tries++;
+    if(tries===1){v.load();var p=v.play();if(p&&p.catch)p.catch(function(){})}
+    else if(tries===2){var s=document.createElement('source');v.innerHTML='';s.src='vid/making.webm';s.type='video/webm';v.appendChild(s);v.load();var q=v.play();if(q&&q.catch)q.catch(function(){})}
+    else{var b=box.querySelector('.hs-play');if(b)b.hidden=false}
+    if(tries<4)check();else setTimeout(check,8000)},2500)}
+  setTimeout(check,4000)});
 })();
 })();
