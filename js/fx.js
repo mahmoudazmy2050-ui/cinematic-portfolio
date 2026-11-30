@@ -68,7 +68,7 @@ var d=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').
 (function(){
  if(window.LITE){return}
  function ld(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.body.appendChild(s)}
- function go(){ld('js/thumbs.js?v=20',function(){ld('vendor/hero3d.js?v=20',function(){window.dispatchEvent(new Event('hero3d-ready'));probe()})})}
+ function go(){ld('js/thumbs.js?v=22',function(){ld('vendor/hero3d.js?v=22',function(){window.dispatchEvent(new Event('hero3d-ready'));probe()})})}
  function probe(){var n=0,t0=0,sum=0;function f(t){if(t0){sum+=t-t0;n++}t0=t;if(n<45){requestAnimationFrame(f);return}
    if(sum/n>42){window.LITE=true;d.classList.add('lite')}}
   requestAnimationFrame(f)}
@@ -84,12 +84,12 @@ var d=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').
   v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
   var box=v.parentElement,btn=document.createElement('button');btn.type='button';btn.className='hs-play';btn.setAttribute('aria-label','Play video');btn.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';btn.hidden=true;box.appendChild(btn);
   function ok(){btn.hidden=true}
-  function bad(){if(v.paused&&box.offsetParent!==null)btn.hidden=false}
+  function bad(){if(v.paused&&box.offsetParent!==null&&box.__in!==false)btn.hidden=false}
   function tryPlay(){if(box.offsetParent===null)return;var p=v.play();if(p&&p.then)p.then(ok,function(){setTimeout(bad,300)})}
-  v.addEventListener('playing',ok);v.addEventListener('pause',function(){if(!document.hidden&&box.offsetParent!==null)setTimeout(function(){if(v.paused)bad()},400)});
+  v.addEventListener('playing',ok);v.addEventListener('pause',function(){if(!document.hidden&&box.offsetParent!==null&&box.__in!==false)setTimeout(function(){if(v.paused)tryPlay();setTimeout(function(){if(v.paused)bad()},600)},250)});
   btn.addEventListener('click',function(){tryPlay()});
   ['touchstart','pointerdown','keydown','scroll'].forEach(function(ev){addEventListener(ev,function once(){if(v.paused)tryPlay();if(!v.paused)removeEventListener(ev,once)},{passive:true})});
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting&&v.paused)tryPlay()}).observe(box);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){box.__in=es[0].isIntersecting;if(es[0].isIntersecting){btn.hidden=true;if(v.paused)tryPlay()}},{threshold:[0,.1,.4]}).observe(box);
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.paused)tryPlay()});
   v.addEventListener('canplay',function(){if(v.paused)tryPlay()});
   v.addEventListener('error',function(){bad()});
@@ -109,21 +109,19 @@ var d=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').
  addEventListener('pointerup',function(){cur.classList.remove('press')});
 })();
 
-/* 7. watchdog: if the hero clip is not advancing, reload it, then try the WebM, then show the poster with a play button */
+/* 7. keep the hero clip alive: resume whenever it is in view and paused, and recover if it freezes while in view */
 (function(){
  var vs=[].slice.call(document.querySelectorAll('.hero-screen video'));
- vs.forEach(function(v){var box=v.parentElement,tries=0;
-  function stuck(){return box.offsetParent!==null&&!document.hidden&&(v.paused||v.readyState<3)}
-  function check(){if(box.offsetParent===null){setTimeout(check,2500);return}
-   var t0=v.currentTime;setTimeout(function(){
-    if(box.offsetParent===null||document.hidden){check();return}
-    var adv=v.currentTime>t0+.2;
-    if(adv){setTimeout(check,6000);return}
-    tries++;
-    if(tries===1){v.load();var p=v.play();if(p&&p.catch)p.catch(function(){})}
-    else if(tries===2){var s=document.createElement('source');v.innerHTML='';s.src='vid/making.webm';s.type='video/webm';v.appendChild(s);v.load();var q=v.play();if(q&&q.catch)q.catch(function(){})}
-    else{var b=box.querySelector('.hs-play');if(b)b.hidden=false}
-    if(tries<4)check();else setTimeout(check,8000)},2500)}
-  setTimeout(check,4000)});
+ vs.forEach(function(v){var box=v.parentElement,last=-1,still=0,fix=0;
+  setInterval(function(){
+   if(document.hidden||box.offsetParent===null||box.__in===false)return;
+   if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});last=-1;still=0;return}
+   if(Math.abs(v.currentTime-last)<.05){still++}else{still=0}
+   last=v.currentTime;
+   if(still>=5){still=0;fix++;
+    if(fix===1){v.load();var p1=v.play();if(p1&&p1.catch)p1.catch(function(){})}
+    else if(fix===2){v.innerHTML='<source src="vid/making.webm" type="video/webm">';v.load();var p2=v.play();if(p2&&p2.catch)p2.catch(function(){})}
+    else{var b=box.querySelector('.hs-play');if(b)b.hidden=false}}
+  },700)});
 })();
 })();
