@@ -212,8 +212,8 @@
 <script src="js/i18n.js?v=25"></script>
 <script src="vendor/gsap.min.js?v=25"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js?v=25"></script>
+<script>if(!window.LITE)document.write('<script src="vendor/lenis.min.js?v=25"><\/script>')</script>
 <script src="js/main.js?v=25"></script>
-<script src="js/fx.js?v=25"></script><script src="js/codepane.js?v=25" defer></script>
+<script>(function(){var B=window.BASE||'',done=0;function ld(s,cb){var e=document.createElement('script');e.src=B+s+'?v=25';e.onload=e.onerror=cb||null;document.body.appendChild(e)}function go(){if(done)return;done=1;['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(t){removeEventListener(t,go)});ld('js/fx.js',function(){setTimeout(function(){ld('js/codepane.js')},60)})}function arm(){['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(t){addEventListener(t,go,{passive:true,once:true})});setTimeout(function(){(window.requestIdleCallback||function(f){f()})(go,{timeout:2000})},3000)}if(document.readyState==='complete')arm();else addEventListener('load',arm)})()</script>
 </body>
 </html>
