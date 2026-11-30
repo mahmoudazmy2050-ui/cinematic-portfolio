@@ -791,3 +791,11 @@ html.lite .step .bars path,html.lite .step .fill path,html.lite .step .chk,html.
 html[data-theme] .step,html[data-theme] .step:hover,html[data-theme] .mani-cols>div,html[data-theme] .mani-cols>div:last-child{border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;border-radius:0!important}
 html[data-theme] .step{padding:0!important}
 html[data-theme] .step .sico{background:var(--ink)!important;border:1px solid rgba(var(--bone-rgb),.28)!important;border-radius:50%!important}
+
+/* v26: tech ring words fit the circle; perf block aligned to the grid with real spacing */
+html .ring3d span{font-size:clamp(22px,3.4vw,52px)}
+html .perf{margin:clamp(56px,6vw,72px) var(--pad) 0;position:relative;z-index:1}
+html .perf-note{margin:14px var(--pad) 0}
+html .tech-grid{position:relative;z-index:0}
+html .perf b{white-space:nowrap}
+@media (max-width:600px){html .perf div{flex:1 1 130px;padding:14px}html .perf b{font-size:22px}}

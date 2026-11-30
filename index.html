@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="نقش (Naqsh) للحلول المتكاملة: تصميم وتطوير مواقع سينمائية بحركات سلسة (GSAP، ScrollTrigger، Three.js) وحلول شبكات وحماية. الإسكندرية، مصر.">
 <script>(function(){var d=document.documentElement,l='ar',t='light';try{l=localStorage.getItem('nq-lang')||l;t=localStorage.getItem('nq-theme')||t}catch(e){}d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.dataset.theme=t;window.LANG=l})()</script>
-<link rel="stylesheet" href="css/style.css?v=25">
+<link rel="stylesheet" href="css/style.css?v=26">
 <script>(function(){var i=new Image();i.onload=function(){if(i.width>0)document.documentElement.classList.add('avif')};i.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAACAAAAAgAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAi/aICGg0IyExTHh4ZlAgggnlAAAABIWtlc1SA='})()</script>
 <link rel="preload" href="fonts/ar/amiri-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ar/amiri-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -154,8 +154,8 @@
     <div class="ring-center"><b>7</b><span>TOOLS</span></div>
   </div>
   <div class="tech-grid" id="techgrid"></div>
-  <div class="perf" role="group" aria-label="Measured performance"><div><b>1.3 s</b><span>LCP, mobile</span></div><div><b>0</b><span>CLS, mobile</span></div><div><b>80</b><span>Performance, mobile</span></div><div><b>97</b><span>Performance, desktop</span></div><div><b>100</b><span>Accessibility</span></div><div><b>100</b><span>SEO</span></div></div>
-  <p class="perf-note">Lighthouse 13.6, measured locally on 30 Nov 2026 in a browser without a GPU. Phones and low-end devices get a lighter mode (static hero, no 3D) automatically.</p>
+  <div class="perf" role="group" aria-label="Lighthouse lab results"><div><b>1.0-1.3 s</b><span>LCP, mobile</span></div><div><b>0</b><span>CLS, mobile</span></div><div><b>95-99</b><span>Performance, mobile</span></div><div><b>98-100</b><span>Performance, desktop</span></div><div><b>100</b><span>Accessibility</span></div><div><b>100</b><span>Best Practices</span></div><div><b>100</b><span>SEO</span></div></div>
+  <p class="perf-note">Lighthouse lab results on the live site, 30 Nov 2026: 3 mobile and 2 desktop runs, headless Chrome without a GPU. Real phones will vary. Phones and low-end devices get a lighter mode (static hero, no 3D) automatically.</p>
 
 </section>
 
@@ -209,11 +209,11 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=25"></script>
-<script src="vendor/gsap.min.js?v=25"></script>
+<script src="js/i18n.js?v=26"></script>
+<script src="vendor/gsap.min.js?v=26"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script>if(!window.LITE)document.write('<script src="vendor/lenis.min.js?v=25"><\/script>')</script>
-<script src="js/main.js?v=25"></script>
-<script>(function(){var B=window.BASE||'',done=0;function ld(s,cb){var e=document.createElement('script');e.src=B+s+'?v=25';e.onload=e.onerror=cb||null;document.body.appendChild(e)}function go(){if(done)return;done=1;['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(t){removeEventListener(t,go)});ld('js/fx.js',function(){setTimeout(function(){ld('js/codepane.js')},60)})}function arm(){['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(t){addEventListener(t,go,{passive:true,once:true})});setTimeout(function(){(window.requestIdleCallback||function(f){f()})(go,{timeout:2000})},3000)}if(document.readyState==='complete')arm();else addEventListener('load',arm)})()</script>
+<script>if(!window.LITE)document.write('<script src="vendor/lenis.min.js?v=26"><\/script>')</script>
+<script src="js/main.js?v=26"></script>
+<script>(function(){var B=window.BASE||'',done=0;function ld(s,cb){var e=document.createElement('script');e.src=B+s+'?v=26';e.onload=e.onerror=cb||null;document.body.appendChild(e)}function go(){if(done)return;done=1;['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(t){removeEventListener(t,go)});ld('js/fx.js',function(){setTimeout(function(){ld('js/codepane.js')},60)})}function arm(){['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(t){addEventListener(t,go,{passive:true,once:true})});setTimeout(function(){(window.requestIdleCallback||function(f){f()})(go,{timeout:2000})},3000)}if(document.readyState==='complete')arm();else addEventListener('load',arm)})()</script>
 </body>
 </html>

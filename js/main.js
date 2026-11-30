@@ -208,21 +208,24 @@ __q(function(){
 });
 
 /* ---------- tech ring ---------- */
-__q(function(){
+(function(){
   var ring=$('#ring3d'),grid=$('#techgrid');
   var R=function(){return Math.max(260,Math.min(innerWidth*.34,520))};
-  ring.innerHTML=TECH.map(function(t,i){return '<span class="'+(i%2?'o':'')+'">'+t[0]+'</span>'}).join('');
-  var sp=$$('span',ring);
+  var TECH2;
+  var sp=[];
   function place(){var r=R();sp.forEach(function(s,i){var a=i/sp.length*360;s.style.transform='rotateY('+a+'deg) translateZ('+r+'px)'})}
-  place();addEventListener('resize',place);
   var ang=0,vel=0,vis=false;
   ScrollTrigger.create({trigger:'.ring-wrap',start:'top bottom',end:'bottom top',onToggle:function(s){vis=s.isActive}});
   lenis.on('scroll',function(e){vel=e.velocity*.25});
   gsap.ticker.add(function(){if(!vis)return;ang+=.18+vel;vel*=.92;ring.style.transform='rotateX(-10deg) rotateY('+ang.toFixed(2)+'deg)'});
-  var TECH2=[['Lenis','Smooth, inertial scrolling'],['Scroll-driven CSS','Native scroll timelines, no JS'],['View Transitions','Animated theme switch'],['WebGL shader','Hand-written GLSL hero lines'],['Interactive SVG','Reactive animated brand mark'],['Variable fonts','Weight shifts on hover and scroll'],['AVIF + WebM','Smaller images and video'],['WCAG AA','Contrast, focus, reduced motion']];
+  TECH2=[['Lenis','Smooth, inertial scrolling'],['Scroll-driven CSS','Native scroll timelines, no JS'],['View Transitions','Animated theme switch'],['WebGL shader','Hand-written GLSL hero lines'],['Interactive SVG','Reactive animated brand mark'],['Variable fonts','Weight shifts on hover and scroll'],['AVIF + WebM','Smaller images and video'],['WCAG AA','Contrast, focus, reduced motion']];
+  var RW=TECH.map(function(t){return t[0]}).concat(['Lenis','WebGL shader','Interactive SVG','Astro','Lottie'].filter(function(n){return TECH2.some(function(t){return t[0]===n})}).map(function(n){return n==='WebGL shader'?'WebGL':n==='Interactive SVG'?'SVG':n}));
+  ring.innerHTML=RW.map(function(t,i){return '<span class="'+(i%2?'o':'')+'">'+t+'</span>'}).join('');
+  var rc=document.querySelector('.ring-center b');if(rc)rc.textContent=RW.length;
+  var sp=$$('span',ring);place();addEventListener('resize',place);
   grid.innerHTML=TECH.concat(TECH2).map(function(t,i){return '<div class="tcell'+(i>=TECH.length?' tnew':'')+'"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
   gsap.from('.tcell',{opacity:0,y:30,stagger:.06,duration:.8,ease:'power3.out',scrollTrigger:{trigger:grid,start:'top 85%'}});
-});
+})();
 
 /* ---------- process ---------- */
 (function(){

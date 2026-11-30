@@ -68,7 +68,7 @@ var d=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').
 (function(){
  if(window.LITE){return}
  function ld(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.body.appendChild(s)}
- function go(){ld('js/thumbs.js?v=25',function(){ld('vendor/hero3d.js?v=25',function(){window.dispatchEvent(new Event('hero3d-ready'));probe()})})}
+ function go(){ld('js/thumbs.js?v=26',function(){ld('vendor/hero3d.js?v=26',function(){window.dispatchEvent(new Event('hero3d-ready'));probe()})})}
  function probe(){var n=0,t0=0,sum=0;function f(t){if(t0){sum+=t-t0;n++}t0=t;if(n<45){requestAnimationFrame(f);return}
    if(sum/n>42){window.LITE=true;d.classList.add('lite')}}
   requestAnimationFrame(f)}
