@@ -83,9 +83,9 @@ function strip(id,words,dir){
   while(el.scrollWidth<window.innerWidth*2&&h.length<20000){h+=one;el.innerHTML=h}
   el.innerHTML=h+h;
 }
-var W1=['Cinematic','GSAP','Three.js','ScrollTrigger','Motion','Alexandria','Web design'];
+var W1=EN?['Cinematic','Web','Alexandria','GSAP','Three.js','Motion','Brand identity','ScrollTrigger','Showcase videos','Web design','Networks','Security','QR menus','AR / EN','Egypt','Naqsh','1 year hosting','1 year support']:['Cinematic','Web','Alexandria','GSAP','Three.js','Motion','Brand identity','ScrollTrigger','Showcase videos','Web design','Networks','Security','QR menus','AR / EN','Egypt','Naqsh','1 year hosting','1 year support'];
 strip('#strip1',W1,-1);
-strip('#strip2',['Let\'s build','Cinematic web',(EN?'WhatsApp':'واتساب'),'Naqsh','GSAP','Three.js'],1);
+strip('#strip2',['Let\'s build','Cinematic web',(EN?'WhatsApp':'واتساب'),'Naqsh','GSAP','Three.js','Alexandria','Web','Motion','Brand identity','Networks','Security','QR menus','Egypt'],1);
 
 /* ---------- manifesto words ---------- */
 (function(){

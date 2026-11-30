@@ -68,7 +68,7 @@ var d=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').
 (function(){
  if(window.LITE){return}
  function ld(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.body.appendChild(s)}
- function go(){ld('js/thumbs.js?v=23',function(){ld('vendor/hero3d.js?v=23',function(){window.dispatchEvent(new Event('hero3d-ready'));probe()})})}
+ function go(){ld('js/thumbs.js?v=24',function(){ld('vendor/hero3d.js?v=24',function(){window.dispatchEvent(new Event('hero3d-ready'));probe()})})}
  function probe(){var n=0,t0=0,sum=0;function f(t){if(t0){sum+=t-t0;n++}t0=t;if(n<45){requestAnimationFrame(f);return}
    if(sum/n>42){window.LITE=true;d.classList.add('lite')}}
   requestAnimationFrame(f)}
@@ -120,7 +120,7 @@ var d=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').
    last=v.currentTime;
    if(still>=5){still=0;fix++;
     if(fix===1){v.load();var p1=v.play();if(p1&&p1.catch)p1.catch(function(){})}
-    else if(fix===2){v.innerHTML='<source src="vid/making.webm" type="video/webm">';v.load();var p2=v.play();if(p2&&p2.catch)p2.catch(function(){})}
+    else if(fix===2){v.innerHTML='<source src="vid/hero-carmen.mp4" type="video/mp4">';v.load();var p2=v.play();if(p2&&p2.catch)p2.catch(function(){})}
     else{var b=box.querySelector('.hs-play');if(b)b.hidden=false}}
   },700)});
 })();
