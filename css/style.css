@@ -671,3 +671,6 @@ body{background:var(--ink)}
 .perf-note{font-family:"Grot";font-size:12.5px;color:var(--dim);margin-top:10px;direction:ltr;text-align:left}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 html.jsl:not(.rdy) .hero{visibility:hidden}
+html.lite #gl,html.lite .grain,html.lite .w-glow,html.lite .sweep,html.lite .vf{display:none}
+html.lite .sparks i,html.lite .scrollcue i,html.lite .art i{animation:none}
+html.lite .nav.solid,html.lite .tg button{backdrop-filter:none;-webkit-backdrop-filter:none}

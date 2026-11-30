@@ -26,7 +26,7 @@ var TECH=[
 /* ---------- smooth scroll ---------- */
 var RM=window.RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 window.IM=function(p){return p+(document.documentElement.classList.contains('avif')?'.avif':'.jpg')};var IM=window.IM;
-var lenis=new Lenis({lerp:RM?1:.085,wheelMultiplier:1,smoothWheel:!RM});
+var lenis=new Lenis({lerp:(RM||window.LITE)?1:.085,wheelMultiplier:1,smoothWheel:!(RM||window.LITE)});
 lenis.on('scroll',ScrollTrigger.update);
 gsap.ticker.add(function(t){lenis.raf(t*1000)});
 gsap.ticker.lagSmoothing(0);
@@ -67,10 +67,12 @@ $$('[data-mag]').forEach(function(el){
 
 /* ---------- hero 3D link ---------- */
 (function(){
-  var h=window.__hero;if(!h)return;
+  function link(){var h=window.__hero;if(!h)return;
   ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom top',scrub:true,onUpdate:function(s){h.scroll=s.progress},onToggle:function(s){h.vis=s.isActive?1:0}});
   lenis.on('scroll',function(e){h.boost=Math.min(1.2,Math.abs(e.velocity)*.05)});
+  }
   gsap.to('.hero-in',{yPercent:-18,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom 30%',scrub:true}});
+  link();window.addEventListener('hero3d-ready',link);
 })();
 
 /* ---------- marquees ---------- */

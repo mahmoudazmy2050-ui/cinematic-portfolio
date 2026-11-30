@@ -39,8 +39,8 @@ var d=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').
  function size(){var k=Math.min(devicePixelRatio||1,1.5),w=hero.clientWidth,h=hero.clientHeight;c.width=w*k;c.height=h*k;gl.viewport(0,0,c.width,c.height);gl.uniform2f(uR,c.width,c.height)}
  function draw(now){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);mx+=(tx-mx)*.04;my+=(ty-my)*.04;
   gl.uniform1f(uT,(now-t0)/1000);gl.uniform2f(uM,mx,my);gl.drawArrays(gl.TRIANGLES,0,3)}
- function loop(now){if(!on||document.hidden){raf=0;return}draw(now);raf=requestAnimationFrame(loop)}
- function start(){if(RM){draw(2000);return}if(!raf)raf=requestAnimationFrame(loop)}
+ function loop(now){if(!on||document.hidden||window.LITE){raf=0;return}draw(now);raf=requestAnimationFrame(loop)}
+ function start(){if(RM||window.LITE){draw(2000);return}if(!raf)raf=requestAnimationFrame(loop)}
  size();col();start();
  addEventListener('resize',function(){size();if(RM)draw(2000)});
  window.addEventListener('nq-theme',function(){col();if(RM)draw(2000)});
@@ -62,5 +62,18 @@ var d=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').
  a.addEventListener('focus',function(){gsap.to(s,{rotation:'+=45',duration:.9,ease:'power3.out'})});
  addEventListener('pointermove',function(e){if(st!=='idle')return;var r=s.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),dist=Math.hypot(dx,dy);
   if(dist<180){gsap.to(s,{x:dx/dist*Math.min(4,180/dist*1.6)||0,y:dy/dist*Math.min(4,180/dist*1.6)||0,duration:.4,overwrite:'auto'})}else gsap.to(s,{x:0,y:0,duration:.6,overwrite:'auto'})},{passive:true});
+})();
+
+/* 4. heavy pieces load late and only on capable devices: Three.js hero + its thumbnails, with an FPS probe */
+(function(){
+ if(window.LITE){return}
+ function ld(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.body.appendChild(s)}
+ function go(){ld('js/thumbs.js?v=18',function(){ld('vendor/hero3d.js?v=18',function(){window.dispatchEvent(new Event('hero3d-ready'));probe()})})}
+ function probe(){var n=0,t0=0,sum=0;function f(t){if(t0){sum+=t-t0;n++}t0=t;if(n<45){requestAnimationFrame(f);return}
+   if(sum/n>42){window.LITE=true;d.classList.add('lite')}}
+  requestAnimationFrame(f)}
+ var ric=window.requestIdleCallback||function(c){setTimeout(c,1200)};
+ function when(){ric(go,{timeout:4000})}
+ if(document.readyState==='complete')when();else addEventListener('load',when);
 })();
 })();
