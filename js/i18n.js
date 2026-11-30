@@ -34,8 +34,17 @@ list.forEach(function(t){var k=t.nodeValue.trim();if(!k)return;
  if(t.parentNode.closest('.name .shine,.loader-name,.logo'))return;
  var key=k;
  if(EN[key]!==undefined){t.nodeValue=t.nodeValue.replace(k,EN[key])}});
-/* the language-neutral title is set in index.html */
-document.title='Naqsh · نقش | Cinematic websites that move like film';
-var m=document.querySelector('meta[name=description]');if(m)m.content='Naqsh (نقش) for Integrated Solutions: cinematic websites with GSAP and Three.js motion, brand identity, content, networks and security. Alexandria, Egypt.';
+/* English mode: the brand is Naqsh everywhere, no Arabic word */
+(function(){var q=function(s){return document.querySelector(s)};
+var ln=q('.loader-name');if(ln){ln.textContent='Naqsh';ln.setAttribute('data-t','Naqsh')}
+var sh=q('.name .shine');if(sh)sh.textContent='Naqsh';
+var h1=q('h1.name');if(h1)h1.setAttribute('aria-label','Naqsh');
+var lg=q('.logo span');if(lg)lg.textContent='Naqsh';
+var lat=q('.latin');if(lat)lat.style.display='none';
+document.querySelectorAll('.foot h5, footer h5').forEach(function(e){if(e.textContent.indexOf('نقش')>-1)e.textContent='Naqsh'});
+var cp=q('.copy');if(cp){var d=cp.querySelector('.desc');cp.firstChild.nodeValue='\u00a9 2026 Naqsh ';}
+})();
+document.title='Naqsh | Cinematic websites that move like film';
+var m=document.querySelector('meta[name=description]');if(m)m.content='Naqsh for Integrated Solutions: cinematic websites with GSAP and Three.js motion, brand identity, content, networks and security. Alexandria, Egypt.';
 document.querySelectorAll('[aria-label="صوت"]').forEach(function(e){e.setAttribute('aria-label','Sound')});
 })();

@@ -1,6 +1,18 @@
+@font-face{font-family:"Reem";src:url("../fonts/ar/amiri-latin-400.woff2") format("woff2");font-weight:400;size-adjust:108%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:"Reem";src:url("../fonts/ar/amiri-latin-700.woff2") format("woff2");font-weight:700;size-adjust:108%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:"Cairo";src:url("../fonts/ar/ibm-plex-sans-arabic-latin-300.woff2") format("woff2");font-weight:300;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:"Cairo";src:url("../fonts/ar/ibm-plex-sans-arabic-latin-400.woff2") format("woff2");font-weight:400;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:"Cairo";src:url("../fonts/ar/ibm-plex-sans-arabic-latin-500.woff2") format("woff2");font-weight:500;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:"Cairo";src:url("../fonts/ar/ibm-plex-sans-arabic-latin-600.woff2") format("woff2");font-weight:600;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:"Cairo";src:url("../fonts/ar/ibm-plex-sans-arabic-latin-700.woff2") format("woff2");font-weight:700;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:"Reem";src:url("../fonts/ar/amiri-arabic-400.woff2") format("woff2");font-weight:400;size-adjust:112%;font-display:swap}
+@font-face{font-family:"Reem";src:url("../fonts/ar/amiri-arabic-700.woff2") format("woff2");font-weight:700;size-adjust:112%;font-display:swap}
+@font-face{font-family:"Cairo";src:url("../fonts/ar/ibm-plex-sans-arabic-arabic-300.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Cairo";src:url("../fonts/ar/ibm-plex-sans-arabic-arabic-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cairo";src:url("../fonts/ar/ibm-plex-sans-arabic-arabic-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cairo";src:url("../fonts/ar/ibm-plex-sans-arabic-arabic-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cairo";src:url("../fonts/ar/ibm-plex-sans-arabic-arabic-700.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Anton";src:url("../fonts/Anton.ttf");font-display:swap}
-@font-face{font-family:"Reem";src:url("../fonts/ReemKufi.ttf");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Cairo";src:url("../fonts/Cairo.ttf");font-weight:200 1000;font-display:swap}
 @font-face{font-family:"Grot";src:url("../fonts/SpaceGrotesk.ttf");font-weight:300 700;font-display:swap}
 :root{--ink:#0a0a0c;--ink2:#121215;--ink3:#1a1a1f;--bone:#fff5e6;--dim:#9d978c;--txt:#ebe5da;--txt2:#cfc8bb;--acc:#6f96d6;--acc2:#8fb0e6;--ink-rgb:10,10,12;--ink2-rgb:18,18,21;--bone-rgb:255,245,230;--line:rgba(255,245,230,.14);--pad:clamp(20px,5vw,84px)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -591,3 +603,13 @@ body{background:var(--ink)}
 .step span,.tcell b{color:var(--sage)}
 .carve.c-c,.hg:nth-child(3) h4,.hg:nth-child(3) h3{color:var(--sage)!important}
 @media (max-width:900px){.loader-name{font-size:clamp(130px,44vw,260px)!important}}
+
+/* v15: English mode uses the Latin word Naqsh */
+[dir=ltr] .loader-name::after{content:attr(data-t)}
+[dir=ltr] .loader-name{font-family:"Reem",serif!important;font-weight:700!important;font-size:clamp(100px,min(28vw,42vh),460px)!important;letter-spacing:0!important;line-height:1!important;padding-bottom:0}
+[dir=ltr] .hero .mega.name .shine{font-family:"Reem",serif;letter-spacing:0;font-weight:700}
+[dir=ltr] .logo span{font-family:"Reem",serif;letter-spacing:.01em;font-weight:700;font-size:1.15em}
+@media (max-width:900px){[dir=ltr] .loader-name{font-size:clamp(90px,31vw,200px)!important}}
+
+/* v15: Arabic display = Amiri, Arabic UI/body = IBM Plex Sans Arabic */
+[dir=rtl] .loader-name{font-family:"Reem"!important;font-weight:700!important;letter-spacing:0!important}
