@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="نقش (Naqsh) للحلول المتكاملة: تصميم وتطوير مواقع سينمائية بحركات سلسة (GSAP، ScrollTrigger، Three.js) وحلول شبكات وحماية. الإسكندرية، مصر.">
 <script>(function(){var d=document.documentElement,l='ar',t='light';try{l=localStorage.getItem('nq-lang')||l;t=localStorage.getItem('nq-theme')||t}catch(e){}d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.dataset.theme=t;window.LANG=l})()</script>
-<link rel="stylesheet" href="css/style.css?v=26">
+<link rel="stylesheet" href="css/style.css?v=28">
 <script>(function(){var i=new Image();i.onload=function(){if(i.width>0)document.documentElement.classList.add('avif')};i.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAACAAAAAgAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAi/aICGg0IyExTHh4ZlAgggnlAAAABIWtlc1SA='})()</script>
 <link rel="preload" href="fonts/ar/amiri-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ar/amiri-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -120,7 +120,7 @@
         <div class="peek peek-r" id="peekr"></div>
         <div class="vstack" id="vstack">
           <div class="vcard" id="vcard">
-            <div class="vbar"><i></i><em id="wurl"></em><button class="snd" id="snd" aria-label="صوت"><svg viewBox="0 0 24 24" width="18" height="18"><path id="sndp" fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path id="sndw" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" opacity="0"/><path id="sndx" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
+            <div class="vbar"><i></i><em id="wurl"></em><a class="snd" id="vopen" href="sites/store/index.html" target="_blank" rel="noopener" aria-label="Open the full site"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a><button class="snd vtry" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7 3l11 8-5 1 3 6-2.5 1.2-3-6L7 17z"/></svg><span id="sndt"></span></button></div>
             <div class="vscreen" id="vscreen"></div>
             <div class="vtime"><b id="vtime"></b></div>
             <div class="sheen"></div>
@@ -213,7 +213,7 @@
 <script src="vendor/gsap.min.js?v=26"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script>if(!window.LITE)document.write('<script src="vendor/lenis.min.js?v=26"><\/script>')</script>
-<script src="js/main.js?v=26"></script>
+<script src="js/main.js?v=28"></script>
 <script>(function(){var B=window.BASE||'',done=0;function ld(s,cb){var e=document.createElement('script');e.src=B+s+'?v=26';e.onload=e.onerror=cb||null;document.body.appendChild(e)}function go(){if(done)return;done=1;['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(t){removeEventListener(t,go)});ld('js/fx.js',function(){setTimeout(function(){ld('js/codepane.js')},60)})}function arm(){['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(t){addEventListener(t,go,{passive:true,once:true})});setTimeout(function(){(window.requestIdleCallback||function(f){f()})(go,{timeout:2000})},3000)}if(document.readyState==='complete')arm();else addEventListener('load',arm)})()</script>
 </body>
 </html>

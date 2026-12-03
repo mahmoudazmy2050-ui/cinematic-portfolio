@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWIRL — Iced Coffee</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="sale-kit.css"><link rel="icon" href="data:,"><link rel="stylesheet" href="rail.css"><link rel="stylesheet" href="ambient.css"><link rel="stylesheet" href="std.css"><link rel="stylesheet" href="v11.css"></head>
+<body><a class="skip" href="#top">Skip to content</a>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="caramel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2a65a"/><stop offset=".5" stop-color="#c96a1e"/><stop offset="1" stop-color="#8a3f0c"/></linearGradient>
+  </defs></svg>
+
+<header class="nav"><a class="logo" href="#top">SW<i>I</i>RL</a><nav><a href="#s1">Home</a><a href="#s2">Flavors</a><a href="#s3">Sip</a><a href="#flavors">Menu</a><a href="#craft">Craft</a></nav><button class="search">⌕</button></header>
+
+<main id="top" tabindex="-1">
+  <!-- المشهد الرئيسي: كله pinned وبيتغيّر بين 3 مراحل مع الاسكرول (timeline واحدة بـ scrub) -->
+  <section id="sk1" class="scene">
+    <div class="bg"></div>
+
+    <div class="stage stage1" id="s1">
+      <p class="tag">SECTION 1 · THE SPIN</p>
+      <h1 class="t1"><span>GOOD THINGS</span><span>COME AROUND</span></h1>
+      <p class="lead">Coffee worth getting lost in.</p><a class="btn" href="#s3">TAKE A SPIN</a>
+    </div>
+
+    <div class="stage stage2" id="s2">
+      <p class="tag">THE MIX · 2</p>
+      <h1 class="t2">MIX IT UP</h1>
+      <span class="chip c1">BOLD ESPRESSO</span><span class="chip c2">SILKY MILK</span><span class="chip c3">GOLDEN CARAMEL</span>
+    </div>
+
+    <div class="stage stage3" id="s3">
+      <p class="tag">THE SIP</p>
+      <h1 class="t3"><span>YOUR DAILY</span><span>OBSESSION</span></h1>
+      <ul class="menu"><li>ORIGINAL</li><li>VANILLA CLOUD</li><li>CARAMEL CRUSH</li></ul>
+      <a class="btn pill" href="#">FIND YOUR SWIRL</a>
+    </div>
+
+    <!-- الريبون الحقيقي: Three.js (canvas) بيرسم أنبوب كراميل 3D بيتغيّر شكله مع الاسكرول -->
+    <canvas id="gl"></canvas>
+    <img class="glass" src="img/glass.png" alt="Swirl iced coffee">
+    <div class="drops"></div>
+  </section>
+    <section class="flavors" id="flavors">
+    <p class="eyebrow">THE MENU</p>
+    <h2 class="big">PICK YOUR <em>SWIRL</em></h2>
+    <div class="flv-row">
+      <article class="flv" style="--c1:#e9c9a0;--c2:#b98350"><div class="orb"></div><img src="img/glass.png" alt=""><h3>Original</h3><p>Cold brew, oat milk, a slow caramel pour.</p><b>$5.5</b></article>
+      <article class="flv" style="--c1:#f4e2bf;--c2:#d9ab62"><div class="orb"></div><img src="img/glass.png" alt="" style="filter:hue-rotate(-8deg) saturate(.8) brightness(1.1)"><h3>Vanilla Cloud</h3><p>Madagascar vanilla and a cap of cold foam.</p><b>$6</b></article>
+      <article class="flv" style="--c1:#e2a773;--c2:#9a4f1e"><div class="orb"></div><img src="img/glass.png" alt="" style="filter:hue-rotate(10deg) saturate(1.3)"><h3>Caramel Crush</h3><p>Salted caramel, crushed ice, double shot.</p><b>$6.5</b></article>
+    </div>
+  </section>
+  <div class="belt"><div class="belt-in"><span>COLD BREW ✦ OAT MILK ✦ SALTED CARAMEL ✦ SLOW POUR ✦ NO SUGAR RUSH ✦ COLD BREW ✦ OAT MILK ✦ SALTED CARAMEL ✦ SLOW POUR ✦ NO SUGAR RUSH ✦</span></div></div>
+  <section class="craft" id="craft">
+    <div class="craft-pin">
+      <h2 class="big light">HOW A SWIRL IS <em>MADE</em></h2>
+      <div class="steps">
+        <div class="step"><i>01</i><h4>Steep</h4><p>18 hours, cold, coarse grind.</p></div>
+        <div class="step"><i>02</i><h4>Pour</h4><p>Oat milk poured slow so it layers.</p></div>
+        <div class="step"><i>03</i><h4>Swirl</h4><p>A ribbon of salted caramel on top.</p></div>
+      </div>
+      <div class="bar"><span></span></div>
+    </div>
+  </section>
+  <section id="sk2" class="love">
+    <div class="quote"><p>"The only coffee I stop to look at first."</p><span>Lena, regular</span></div>
+    <div class="quote"><p>"Tastes like the website looks."</p><span>Omar, barista</span></div>
+    <div class="quote"><p>"I came for the swirl, stayed for the oat milk."</p><span>Mina, regular</span></div>
+  </section>
+  <section id="sk3" class="end"><h2>See you at the next spin.</h2><p>SWIRL · iced coffee · est. 2027</p></section>
+<section id="layers" class="v11" aria-label="How a swirl is made"><div class="ly-pin"><div class="ly-t"><small>How a swirl is made</small><h2>Layer by layer.</h2><p>Steep. 18 hours, cold, coarse grind.</p></div><div class="ly-g"><svg viewBox="0 0 260 440" aria-hidden="true"><clipPath id="lyK"><path d="M42 42 H218 L198 398 Q130 417 62 398 Z"/></clipPath><g clip-path="url(#lyK)"><rect id="lyA" x="0" y="380" width="260" height="0" fill="#3a1c0c"/><rect id="lyB" x="0" y="220" width="260" height="0" fill="#e9d7b4"/><path id="lyC" opacity="0" d="M50 100 C100 60 140 140 210 90" fill="none" stroke="#c96a1e" stroke-width="12" stroke-linecap="round"/></g><path d="M40 40 H220 L200 400 Q130 420 60 400 Z" fill="#f6efe314" stroke="#f6efe3" stroke-width="5" stroke-linejoin="round"/></svg></div></div></section><section id="pick" class="v11" aria-label="Pick your swirl"><div class="pw"><div><h2>Pick your swirl.</h2><div class="pk-b"><button type="button"><span>Original</span><span>$5.5</span></button><button type="button"><span>Vanilla Cloud</span><span>$6</span></button><button type="button"><span>Caramel Crush</span><span>$6.5</span></button></div><p class="pk-d" id="pkD"></p></div><div class="pk-v" id="pkV"><svg viewBox="0 0 260 440" aria-hidden="true"><clipPath id="pkK"><path d="M42 42 H218 L198 398 Q130 417 62 398 Z"/></clipPath><g clip-path="url(#pkK)"><rect id="pkL1" x="0" y="100" width="260" height="300" fill="#c9915a"/><rect id="pkL2" x="0" y="300" width="260" height="100" fill="#6b3a1a"/></g><path d="M40 40 H220 L200 400 Q130 420 60 400 Z" fill="#1c120b14" stroke="#1c120b" stroke-width="5" stroke-linejoin="round"/></svg></div></div></section><section id="sk-rail" class="rsec" aria-labelledby="rlh"><p class="rk">On the table</p><h2 id="rlh">Plates worth <em>the trip</em>. Drag to browse.</h2><div class="dk" id="rdk"><figure class="rc"><div class="rci"><img src="img/glass.png" width="800" height="800" loading="lazy" alt="SWIRL - Photo 1"></div><figcaption><i aria-hidden="true">01</i>SWIRL · 1</figcaption></figure></div></section><section id="sk-story" aria-label="Sale: story" class="sk-sec sk-story"><div><h2 class="sk-r">Iced coffee, swirled</h2><p class="sk-r">Cold brew, cream and ice, made the way you like it.</p></div><div class="im sk-r"><img src="img/sk-1.jpg" alt="" loading="lazy"></div></section><section id="sk-hl" aria-label="Sale: highlights" class="sk-sec sk-hl"><div class="im sk-r"><img src="img/sk-2.jpg" alt="" loading="lazy"></div><div><h2 class="sk-r">Why us</h2><ul><li class="sk-r">Cold brew</li><li class="sk-r">Fresh milk</li><li class="sk-r">Seasonal flavors</li></ul></div></section><section id="sk-contact" aria-label="Sale: contact" class="sk-sec sk-cta-box"><h2 class="sk-r">Iced coffee, swirled</h2><a href="#top">Get in touch</a></section></main>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script src="vendor/imgdata.js"></script>
+<script src="main.js"></script>
+<script src="vendor/fx.js"></script><script src="sale-kit.js"></script><section id="fcards" class="fsec" aria-labelledby="fch"><h2 id="fch">Come hungry</h2><div class="fgrid">
+<section class="fcard c1" aria-labelledby="fa1"><h3 id="fa1">Opening hours</h3><p>Daily, 10 AM to 10 PM (example)</p></section>
+<section class="fcard c2" aria-labelledby="fa2"><h3 id="fa2">Quick links</h3><div class="lk"><a href="#s1"><span>Home</span><em aria-hidden="true">→</em></a><a href="#s2"><span>Flavors</span><em aria-hidden="true">→</em></a><a href="#s3"><span>Sip</span><em aria-hidden="true">→</em></a></div></section>
+<section class="fcard c3" aria-labelledby="fa3"><h3 id="fa3">Find us</h3><p>Address goes here</p></section>
+<section class="fcard c4" aria-labelledby="fa4"><h3 id="fa4">Contact</h3><p>Phone goes here</p><a class="fbtn" href="#s3">Find a table</a></section></div></section><script>window.RAILS=[{sel:"#rdk",label:"SWIRL"}];window.AMB={m:"bubbles",d:"rise",n:14,c:["#c96a1e", "#1c120b", "#898077"]}</script><script src="rail.js"></script><script src="std.js"></script><script src="ambient.js"></script><script src="fix.js"></script><script src="v11.js"></script><script id="naqsh-bridge">addEventListener("message",function(e){var d=e.data;if(!d||d.naqsh!=="scroll")return;var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight),m=Math.max(0,h-innerHeight);scrollTo(0,d.p*m)});</script></body></html>

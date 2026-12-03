@@ -1,0 +1,8 @@
+(function(){var $=function(s){return document.querySelector(s)};function pin(sec,fn){if(!sec||document.documentElement.classList.contains("lite")||matchMedia("(prefers-reduced-motion:reduce)").matches)return;function t(){var q=sec.getBoundingClientRect(),p=Math.max(0,Math.min(.999,-q.top/(q.height-innerHeight)));fn(p)}addEventListener("scroll",t,{passive:true});t()}
+var H=[['Owners Club Hoodie',180,'#0b0b0c'],['Cardinal Hoodie',180,'#8f1d2c'],['Stone Hoodie',170,'#6f6c66'],['Forest Hoodie',180,'#1f4a34'],['Midnight Hoodie',190,'#0d1a3a']],cur=-1;
+pin($('#np'),function(p){var k=Math.min(4,Math.floor(p*5));if(k!==cur){cur=k;$('.np-p').style.setProperty('--bg',H[k][2]);$('.np-p small').textContent='0'+(k+1)+' / 05';$('.np-n').textContent=H[k][0].replace(' Hoodie','');$('.np-d').textContent='Hoodie · $'+H[k][1]}});
+var h=$('.nc-h'),s=$('.nc-s'),ch=0,sz='M',cart=[];function sync(){var t=0;cart.forEach(function(c){t+=c[1]});$('#ncT').textContent=cart.length?'Cart: '+cart.length+' item'+(cart.length>1?'s':'')+' · $'+t+'.00':'Cart: empty'}
+function grp(el,items,fn){items.forEach(function(it,i){var e=document.createElement('button');e.type='button';e.textContent=it;e.onclick=function(){[].forEach.call(el.children,function(y){y.classList.remove('on')});e.classList.add('on');fn(i)};el.appendChild(e)});el.children[0].click()}
+grp(h,H.map(function(x){return x[0]+' $'+x[1]}),function(i){ch=i});grp(s,['S','M','L','XL'],function(i){sz=['S','M','L','XL'][i]});s.children[1].click();
+$('#ncA').onclick=function(){cart.push([H[ch][0]+' '+sz,H[ch][1]]);sync()};$('#ncX').onclick=function(){cart=[];sync()};
+})();

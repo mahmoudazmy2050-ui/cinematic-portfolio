@@ -1,0 +1,56 @@
+/* Carmen v10: menu book stage + footer finale */
+#menu.fbS.fb-carmen{background:radial-gradient(ellipse at 50% 35%,#7a2f48 0,#4a1f2c 55%,#3d1426 100%);color:#ffe9ef;padding-block:clamp(110px,16vh,170px)}
+#menu .fb-head h2{font-size:clamp(3rem,9vw,6.5rem);color:#fff}
+#menu .fb-head small{color:#ffb3cc;opacity:1;font-family:var(--ui);font-weight:700}
+#menu .fb-ctl button,#menu .fb-ctl select{color:#ffe9ef;border-color:#ffb3cc;font-family:var(--ui);font-size:1.0625rem}
+#menu .fb-ctl select option{color:#3d1426}
+#menu .fb-hint{color:#ffd3e0;opacity:1;font-size:1rem}
+#menu .fb-wrap{filter:drop-shadow(0 40px 50px #0008)}
+#menu .fb-pg{background:#fffaf2 radial-gradient(circle at 100% 100%,#ffd3e0 0,#0000 38%);background-image:radial-gradient(circle at 100% 100%,#ffd3e0 0,#0000 38%),radial-gradient(#e9d9c6 1px,#0000 1.5px);background-size:auto,16px 16px}
+#menu .fb-row{background:#fff;border:1.5px solid #f3c6d6;padding:12px 16px}
+#menu .fb-row b{font-size:1.15rem;font-family:var(--ui)}
+#menu .fb-row small{font-size:.9rem;opacity:.8}
+#menu .fb-front header{border-bottom:3px solid var(--acc)}
+#menu .fb-front h3{font-size:clamp(1.5rem,3.4vw,2.2rem)}
+#menu .mf{position:absolute;z-index:1;width:clamp(48px,7vw,96px);opacity:.9;pointer-events:none;animation:mfl 7s ease-in-out infinite}
+#menu .mf svg{width:100%;height:auto}
+#menu .mf1{top:16%;inset-inline-start:7%}#menu .mf2{top:30%;inset-inline-end:6%;animation-delay:-2s}#menu .mf3{bottom:14%;inset-inline-start:11%;animation-delay:-4s}#menu .mf4{bottom:20%;inset-inline-end:10%;animation-delay:-1s}#menu .mf5{top:10%;inset-inline-end:28%;animation-delay:-3s}
+@keyframes mfl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(25deg)}}
+.fb-stage,.fb-ctl,.fb-head,.fb-hint{position:relative;z-index:2}
+/* footer finale */
+#foot{padding-bottom:0}
+#foot .fbt{position:relative;z-index:3}
+.ft-out{position:absolute;inset-inline:0;bottom:58px;z-index:0;overflow:hidden;direction:ltr;pointer-events:none;opacity:.18}
+.ft-out div{white-space:nowrap;font:normal clamp(7rem,18vw,15rem)/1 'Reem Kufi',sans-serif;color:transparent;-webkit-text-stroke:2px #ff7aa8;animation:fo 40s linear infinite;width:max-content}
+.ft-out div+div{display:none}
+@keyframes fo{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ft-roll{position:absolute;inset-inline:0;bottom:0;height:68px;z-index:2;overflow:hidden;pointer-events:none;direction:ltr}
+.ft-roll svg{position:absolute;bottom:2px;left:0;width:60px;height:60px;animation:rl 16s linear infinite}
+@keyframes rl{from{transform:translateX(-80px) rotate(0)}to{transform:translateX(calc(100vw + 80px)) rotate(1080deg)}}
+html body #foot .concept{position:relative;z-index:3;color:#ffd3e0;opacity:1;max-width:1100px;margin:0 auto;padding:18px 20px 80px;font-size:.9rem;line-height:1.8;text-align:center}
+html body #foot .concept a{color:#ffb3cc}
+#foot .fc{backdrop-filter:blur(6px)}
+@media(prefers-reduced-motion:reduce){#menu .mf,.ft-out div,.ft-roll svg{animation:none}.ft-roll svg{left:50%}}
+/* v10b: smaller finale, cookie pile, book art */
+#foot{padding-top:clamp(100px,14vh,150px)}
+#foot .big b{font-size:clamp(5rem,17vw,12rem)}
+#foot .big{margin-bottom:2svh}
+.ft-cta{margin-bottom:clamp(20px,3vh,36px);padding:clamp(12px,2vw,22px) clamp(20px,3vw,36px)}
+html body footer a.ft-cta,html body footer a.ft-cta span{font-size:clamp(1.6rem,4.4vw,3rem)!important}
+#foot .fc{padding:16px 18px}
+#foot .fg{margin-bottom:130px}
+.ft-roll{display:none}
+.ft-pile{position:absolute;inset-inline:0;bottom:56px;height:130px;z-index:2;direction:ltr}
+.ft-pile .pc{position:absolute;bottom:0;left:var(--l);width:var(--s);height:var(--s);transform:rotate(var(--r));transition:transform .35s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 6px 6px #0006);pointer-events:auto;cursor:pointer}
+.ft-pile .pc:hover{transform:translateY(-16px) rotate(calc(var(--r) + 40deg))}
+.ft-pile svg{width:100%;height:100%}
+#menu .fb-front{position:absolute}
+#menu .fb-front::after{content:'';position:absolute;inset-inline-start:-30px;bottom:-30px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#e8b27a,#d99a5b 60%,#c08043);opacity:.18;pointer-events:none}
+#menu .fb-front::before{content:'';position:absolute;top:0;inset-inline-end:26px;width:26px;height:64px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);z-index:2}
+@media(max-width:700px){.ft-pile{height:90px}.ft-pile .pc{--s:48px!important}}
+@media(prefers-reduced-motion:reduce){.ft-pile .pc{transition:none}}
+#foot{padding-bottom:128px}
+#foot .fg{margin-bottom:0}
+.ft-pile{bottom:0;height:120px}
+.ft-out{bottom:120px}
+html body #foot .concept{padding-bottom:10px}

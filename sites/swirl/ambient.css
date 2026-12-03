@@ -1,0 +1,13 @@
+.amb{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden;contain:strict}
+.amb i{position:absolute;left:var(--x);width:var(--s);height:var(--s);opacity:.7;will-change:transform}
+.amb svg{display:block;width:100%;height:100%}
+.amb-fall i{top:-70px;animation:ambfall var(--t) linear var(--d) infinite}
+.amb-rise i{top:100vh;animation:ambrise var(--t) linear var(--d) infinite}
+.amb-drift i{top:var(--y);animation:ambdrift calc(var(--t)*1.6) ease-in-out var(--d) infinite alternate}
+.amb-twinkle i{top:var(--y);animation:ambtw var(--t) ease-in-out var(--d) infinite}
+@keyframes ambfall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(var(--w),55vh,0) rotate(calc(var(--r)/2))}100%{transform:translate3d(calc(var(--w)*-.4),112vh,0) rotate(var(--r))}}
+@keyframes ambrise{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}15%{opacity:.8}100%{transform:translate3d(var(--w),-112vh,0) scale(1.1);opacity:0}}
+@keyframes ambdrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--w),-9vh,0)}}
+@keyframes ambtw{0%,100%{transform:scale(.4);opacity:.15}50%{transform:scale(1) rotate(45deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.amb{display:none}}
+.lite .amb{display:none}

@@ -1,0 +1,5 @@
+(function(){var $=function(s){return document.querySelector(s)};function pin(sec,fn){if(!sec||document.documentElement.classList.contains("lite")||matchMedia("(prefers-reduced-motion:reduce)").matches)return;function t(){var q=sec.getBoundingClientRect(),p=Math.max(0,Math.min(.999,-q.top/(q.height-innerHeight)));fn(p)}addEventListener("scroll",t,{passive:true});t()}
+var S=[['Herbs pods','A pod, a seed, a window sill. Fresh basil in nine days.'],['Sofa cake','Layered foam in a bright orange that makes the room feel warmer.'],['Blob sofa','No corners at all. One curved piece that holds four people and one dog.']],b=$('.pk-b'),o=$('#pkO');
+S.forEach(function(a){var x=document.createElement('button');x.type='button';x.textContent=a[0];x.onclick=function(){[].forEach.call(b.children,function(y){y.classList.remove('on')});x.classList.add('on');o.textContent=a[1]};b.appendChild(x)});b.children[0].click();
+var n=$('.bs-n'),pl=$('.bs-pl');pin($('#bs'),function(p){var d=Math.round(p*9);n.textContent=d;pl.style.height=(4+p*100)+'%'});
+})();

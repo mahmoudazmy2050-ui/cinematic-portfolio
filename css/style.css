@@ -152,9 +152,16 @@ section{position:relative}
 .vbar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--ink3);border-bottom:1px solid rgba(var(--bone-rgb),.08);direction:ltr;flex:none;position:relative;z-index:30}
 .vbar i{width:8px;height:8px;border-radius:50%;background:var(--g,#79b3ba);box-shadow:0 0 12px var(--g,#79b3ba)}
 .vbar em{font-style:normal;margin-inline:auto;font-family:"Grot";font-size:11px;color:var(--dim);background:var(--ink2);padding:3px 26px;border-radius:99px;letter-spacing:.06em}
-.snd{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:rgba(var(--bone-rgb),.05);color:var(--bone);padding:0}
+.snd{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:28px;height:28px;text-decoration:none;font-family:"Grot","Cairo",sans-serif;font-size:11px;letter-spacing:.04em;border-radius:50%;border:1px solid var(--line);background:rgba(var(--bone-rgb),.05);color:var(--bone);padding:0}
 .snd:hover{background:var(--acc);color:var(--ink)}
-.vscreen{position:relative;flex:1;overflow:hidden;background:#000}
+.vscreen{position:relative;flex:1;overflow:hidden;background:#000;direction:ltr}
+.vscreen img.vp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;will-change:clip-path,transform;background:#000}
+.vscreen iframe.lf{position:absolute;left:0;top:0;border:0;background:#fff;transform-origin:0 0;opacity:0;transition:opacity .6s;pointer-events:none;z-index:50}
+.vscreen iframe.lf.on{opacity:1}
+.vscreen.try iframe.lf{pointer-events:auto}
+.vtry{padding:0 12px;white-space:nowrap}
+.vscreen.try~.vtime b{opacity:.25}
+.vtry[aria-pressed=true]{background:var(--acc);color:var(--ink)}
 .vscreen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 53%;will-change:clip-path,transform;background:#000}
 .vtime{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(var(--bone-rgb),.12);z-index:30}
 .vtime b{display:block;height:100%;width:100%;background:var(--g,#79b3ba);transform-origin:0 50%;transform:scaleX(0)}
@@ -250,7 +257,8 @@ section{position:relative}
  .w-body{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:16px}
  .w-top{padding-top:80px}
  .w-info{order:2}.w-stage{order:1;height:auto}
- .vstack{height:auto;width:94%;aspect-ratio:1.4/1}
+ .vstack{height:auto;width:min(66vw,290px);aspect-ratio:.56/1;max-width:none;margin-inline:auto}
+ .vtry span{display:none}.vtry{padding:0}
  .peek{display:none}
  .w-desc,.w-tech{display:none}
  .w-name{font-size:clamp(40px,12vw,70px)}
@@ -799,3 +807,14 @@ html .perf-note{margin:14px var(--pad) 0}
 html .tech-grid{position:relative;z-index:0}
 html .perf b{white-space:nowrap}
 @media (max-width:600px){html .perf div{flex:1 1 130px;padding:14px}html .perf b{font-size:22px}}
+
+/* v27: live-site frame chrome stays dark in both themes so the controls read */
+.vbar{background:#10171a!important;border-bottom-color:rgba(255,255,255,.08)!important}
+.vbar em{background:#070b0d!important;color:#a9bcc0!important}
+.vbar .snd{color:#e8f0f0;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.vbar .snd:hover{background:var(--acc);color:#0b1214}
+.vbar .vtry{background:var(--acc);color:#0b1214;border-color:transparent;font-weight:600;font-family:"Cairo","Grot",sans-serif;font-size:12px}
+.vbar .vtry[aria-pressed=true]{background:#e8f0f0}
+.vbar i{flex:none}
+@media (max-width:900px){.vbar{padding:6px 8px;gap:6px}.vbar em{padding:3px 10px;font-size:10px}}
+@media (max-width:900px){.w-info{padding-bottom:46px}}

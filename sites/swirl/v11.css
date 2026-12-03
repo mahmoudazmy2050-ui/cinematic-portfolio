@@ -1,0 +1,17 @@
+.v11{position:relative;z-index:3;font-family:"Helvetica Neue",Arial,sans-serif}
+#layers{height:380vh;background:#1c120b;color:#f6efe3}
+.ly-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;width:min(1180px,92vw);margin-inline:auto}
+.ly-t small{color:#c96a1e;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem}
+.ly-t h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.05;margin:.2em 0}
+.ly-t p{font-size:clamp(1.1rem,2vw,1.5rem);min-height:3.2em;max-width:28ch;color:#e5d4bb}
+.ly-g{width:min(60vw,280px);margin-inline:auto;aspect-ratio:.62}.ly-g svg{width:100%;height:100%;overflow:visible}
+#pick{background:#f6efe3;color:#1c120b;padding:clamp(60px,10vw,130px) 0}
+#pick .pw{width:min(1100px,92vw);margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+#pick h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.4rem,6.5vw,5rem);line-height:1.05;margin-bottom:20px}
+.pk-b{display:flex;flex-direction:column;gap:10px}
+.pk-b button{font:600 1.1rem "Helvetica Neue",Arial,sans-serif;text-align:start;border:2px solid #1c120b;background:transparent;color:#1c120b;padding:14px 20px;border-radius:40px;cursor:pointer;display:flex;justify-content:space-between;min-height:48px;transition:.25s}
+.pk-b button.on{background:#c96a1e;border-color:#c96a1e;color:#fff}
+.pk-d{margin-top:26px;min-height:3em}
+.pk-v{width:min(54vw,240px);margin-inline:auto;aspect-ratio:.62}.pk-v svg{width:100%;height:100%;overflow:visible}
+@media(max-width:760px){.ly-pin{grid-template-columns:1fr;gap:2vh;align-content:center}.ly-g{width:min(36vw,150px)}#pick .pw{grid-template-columns:1fr}}
+.lite #layers{height:auto}.lite .ly-pin{position:relative;height:auto;padding:60px 0}

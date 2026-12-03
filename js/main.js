@@ -11,11 +11,14 @@ var SITES=[
  {k:'dopa',  name:'دوبامينا',   en:'Dopamina',       sector:'كافيه ومنيو بيتقلب',     desc:'هوية جريئة بتتكلم بصوت الزبون، ومنيو كتاب حقيقي بتقلب صفحاته.', tech:['GSAP','Flip-book menu','RTL'], g:'#7aa0dc'},
  {k:'carmen',name:'كارمن',      en:'Carmen',         sector:'مخبز في الإسكندرية',      desc:'افتح البوكس: الكوكيز والحلويات بتطلع من علبة الهدية مع السكرول.', tech:['GSAP','ScrollTrigger','RTL'], g:'#8fa6c9'},
  {k:'swirl', name:'Swirl', en:'Swirl', sector:'قهوة مثلجة', desc:'كوباية قهوة مثلجة بتتحرك وتتفك مع السكرول، وألوان باردة بتفتح النفس.', tech:['GSAP','ScrollTrigger'], g:'#d9a066'},
- {k:'leb',   name:'لبنيرو',     en:'Lebanero',       sector:'مطعم لبناني',             desc:'سفرة بتتفتح بالسكرول وأرقام على شكل أختام ومنيو على شكل كتاب.', tech:['GSAP','Flip-book menu','RTL'], g:'#d9a441'}
+ {k:'leb',   name:'لبنيرو',     en:'Lebanero',       sector:'مطعم لبناني',             desc:'سفرة بتتفتح بالسكرول وأرقام على شكل أختام ومنيو على شكل كتاب.', tech:['GSAP','Flip-book menu','RTL'], g:'#d9a441'},
+ {k:'northline', name:'نورثلاين', en:'Northline', sector:'براند ملابس', desc:'متجر هوديز بيتقلّب بين المجموعات: كل لون له مشهده، ولوك بوك بحركة سينمائية.', tech:['GSAP','ScrollTrigger','Product scenes'], g:'#3f7a5b'},
+ {k:'farn', name:'فرن جلال', en:'Farn Galal', sector:'مخبز حواوشي', desc:'العجينة بتتفرد والرغيف بيطلع من الفرن مع السكرول، وطلب في خطوتين.', tech:['GSAP','Choreography','RTL'], g:'#d9542c'},
+ {k:'qimam', name:'قمم', en:'Qimam', sector:'تطوير عقاري', desc:'السكرول بيدخّلك من المدينة لحد باب الفيلا، وبعدين تختار وحدتك.', tech:['GSAP','Scroll story','RTL'], g:'#e0763a'}
 ];
 
 var EN=window.LANG==='en';
-var SEN={store:['The Storehouse','3D products store','Products that move and flip in a 3D scene, with a smooth product slider.'],dopa:['Dopamina','Cafe with a flip-book menu','A bold identity that speaks in the customer\'s voice, and a real book menu you flip through.'],carmen:['Carmen','Bakery in Alexandria','Open the box: cookies and sweets come out of the gift box as you scroll.'],swirl:['Swirl','Iced coffee','An iced coffee cup that moves and unfolds with scroll, in cool colors.'],leb:['Lebanero','Lebanese restaurant','A table that opens with scroll, stamp-style numbers and a book menu.']};
+var SEN={store:['The Storehouse','3D products store','Products that move and flip in a 3D scene, with a smooth product slider.'],dopa:['Dopamina','Cafe with a flip-book menu','A bold identity that speaks in the customer\'s voice, and a real book menu you flip through.'],carmen:['Carmen','Bakery in Alexandria','Open the box: cookies and sweets come out of the gift box as you scroll.'],swirl:['Swirl','Iced coffee','An iced coffee cup that moves and unfolds with scroll, in cool colors.'],leb:['Lebanero','Lebanese restaurant','A table that opens with scroll, stamp-style numbers and a book menu.'],northline:['Northline','Clothing brand','A hoodie store that flips between collections: every colour gets its own scene, plus a cinematic lookbook.'],farn:['Farn Galal','Hawawshi bakery','Dough stretches and bread comes out of the oven as you scroll, with a two-step order.'],qimam:['Qimam','Real estate developer','Scroll takes you from the city to the villa door, then you pick your unit.']};
 if(EN)SITES.forEach(function(s){var e=SEN[s.k];s.name=e[0];s.sector=e[1];s.desc=e[2]});
 var N=SITES.length,FR=4,TOTAL=N;
 var TECH=[
@@ -113,42 +116,76 @@ $$('.h2').forEach(function(h){gsap.from(h,{yPercent:40,opacity:0,duration:1.2,ea
   });
 })();
 
-/* ---------- SHOWCASE (centerpiece): real site reels ---------- */
+/* ---------- SHOWCASE (centerpiece): the REAL sites, scrolling live inside the frame ---------- */
 var inWork=false;
 __q(function(){
-  var vscreen=$('#vscreen'),rail=$('#wrail'),pin=$('#workpin'),vstack=$('#vstack'),peekl=$('#peekl'),peekr=$('#peekr'),vtime=$('#vtime'),snd=$('#snd');
-  var vids=[],html='';
-  SITES.forEach(function(s,i){html+='<video playsinline muted loop preload="'+(i<2?'auto':'none')+'" poster="'+IM('img/'+s.k+'-poster')+'" style="z-index:0"><source src="vid/'+s.k+(WEBM?'.webm" type="video/webm; codecs=vp9">':'.mp4" type="video/mp4">')+'</video>'});
-  vscreen.innerHTML=html;vids=$$('video',vscreen);
+  var vscreen=$('#vscreen'),rail=$('#wrail'),pin=$('#workpin'),vstack=$('#vstack'),peekl=$('#peekl'),peekr=$('#peekr'),vtime=$('#vtime'),tryb=$('#snd'),openA=$('#vopen');
+  var imgs=[],html='';
+  SITES.forEach(function(s,i){html+='<img class="vp" alt="" decoding="async" src="'+IM('img/'+s.k+'-poster')+'" style="z-index:0">'});
+  html+='<iframe class="lf" id="lf" tabindex="-1" title="" allow="autoplay" referrerpolicy="no-referrer"></iframe>';
+  vscreen.innerHTML=html;imgs=$$('img.vp',vscreen);
+  var vf=$('#lf');
   rail.innerHTML=SITES.map(function(s,i){return '<button aria-label="'+s.en+'" data-i="'+i+'" style="background-image:url('+IM('img/'+s.k+'-w1')+')"></button>'}).join('');
   var btns=$$('button',rail);
   $('#wtot').textContent=String(N).padStart(2,'0');
-  var muted=true;
-  function sndUI(){$('#sndw').style.opacity=muted?0:1;$('#sndx').style.opacity=muted?1:0;}
-  sndUI();
-  snd.addEventListener('click',function(){muted=!muted;vids.forEach(function(v){v.muted=muted});sndUI();if(!muted&&vids[cur])vids[cur].play().catch(function(){})});
+  var LBL_TRY=EN?'Try it yourself':'جرّب بإيدك',LBL_AUTO=EN?'Back to auto-scroll':'رجّع العرض التلقائي';
+  var interactive=false;
+  function tryUI(){vscreen.classList.toggle('try',interactive);tryb.setAttribute('aria-pressed',interactive);$('#sndt').textContent=interactive?LBL_AUTO:LBL_TRY;vf.tabIndex=interactive?0:-1}
+  function setTry(v){interactive=v;tryUI();if(v){vf.contentWindow&&vf.contentWindow.focus&&0}}
+  tryUI();
+  tryb.addEventListener('click',function(){setTry(!interactive)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&interactive)setTry(false)});
+  // fit: render the site at a real laptop (or phone) viewport, scaled into the frame
+  var VW=1440;
+  function fit(){
+    var mob=isMobile();VW=mob?390:1440;
+    var w=vscreen.clientWidth,h=vscreen.clientHeight;if(!w||!h)return;
+    var sc=w/VW;
+    vf.style.width=VW+'px';vf.style.height=(h/sc)+'px';vf.style.transform='scale('+sc.toFixed(4)+')';
+  }
+  fit();addEventListener('resize',fit);
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(vscreen);
 
-  var cur=-1,zc=1;
-  function play(i){var v=vids[i];if(!v)return;v.muted=muted;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  var LITE=document.documentElement.classList.contains('lite');var cur=-1,zc=1,ready=false,loadTok=0,swapT=0,t0=0,pSent=-1,prog=0;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function loadSite(i){
+    clearTimeout(swapT);ready=false;vf.classList.remove('on');loadTok++;var tok=loadTok;
+    swapT=setTimeout(function(){
+      if(tok!==loadTok)return;
+      fit();vf.title=SITES[i].en;
+      vf.onload=function(){if(tok!==loadTok)return;try{if(vf.contentWindow.location.href==='about:blank')return}catch(e){}setTimeout(function(){if(tok!==loadTok)return;ready=true;t0=performance.now();pSent=-1;vf.classList.add('on')},350)};
+      vf.src='sites/'+SITES[i].k+'/index.html';
+    },900);
+  }
+  function unload(){loadTok++;clearTimeout(swapT);ready=false;vf.classList.remove('on');vf.onload=null;if(vf.getAttribute('src'))vf.src='about:blank'}
+  // autoplay scroll curve: hold, glide down, hold, quick rewind
+  var T_HOLD=1.4,T_DOWN=24,T_END=1.6,T_BACK=1.2,T_ALL=T_HOLD+T_DOWN+T_END+T_BACK;
+  function easeDown(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2}
+  function curve2(t){
+    t=t%T_ALL;
+    if(t<T_HOLD)return 0;t-=T_HOLD;
+    if(t<T_DOWN){var u=t/T_DOWN;return .92*u+.08*easeDown(u)}
+    t-=T_DOWN;if(t<T_END)return 1;
+    t-=T_END;var b=t/T_BACK;return 1-(b*b*(3-2*b));
+  }
+  function post(p){try{vf.contentWindow.postMessage({naqsh:'scroll',p:p},'*')}catch(e){}}
   function setSite(i,instant){
     if(i===cur)return;var s=SITES[i],dirUp=i>cur,old=cur;cur=i;
     btns.forEach(function(b,j){b.classList.toggle('on',j===i)});
     pin.style.setProperty('--g',s.g);
     $('#wnum').textContent=String(i+1).padStart(2,'0');$('#wghost').textContent=String(i+1).padStart(2,'0');
     $('#wurl').textContent=s.en.toLowerCase().replace(/[^a-z]/g,'')+'.preview';
+    openA.href='sites/'+s.k+'/index.html';
+    if(interactive)setTry(false);
     var nm=$('#wname');
-    // video swap
-    var nv=vids[i];
-    nv.preload='auto';if(vids[i+1])vids[i+1].preload='auto';
-    nv.style.zIndex=++zc;nv.currentTime=0;play(i);
-    if(instant||old<0){gsap.set(nv,{clipPath:'inset(0% 0 0 0)',scale:1,opacity:1})}
+    var ni=imgs[i];
+    ni.style.zIndex=++zc;
+    if(instant||old<0){gsap.set(ni,{clipPath:'inset(0% 0 0 0)',scale:1,opacity:1})}
     else{
-      gsap.killTweensOf(nv);
-      gsap.fromTo(nv,{clipPath:dirUp?'inset(100% 0 0 0)':'inset(0 0 100% 0)',scale:1.18,opacity:1},{clipPath:'inset(0% 0 0 0)',scale:1,duration:.95,ease:'power4.inOut'});
-      var ov=vids[old];setTimeout(function(){if(cur!==old&&ov){ov.pause()}},1000);
+      gsap.killTweensOf(ni);
+      gsap.fromTo(ni,{clipPath:dirUp?'inset(100% 0 0 0)':'inset(0 0 100% 0)',scale:1.18,opacity:1},{clipPath:'inset(0% 0 0 0)',scale:1,duration:.95,ease:'power4.inOut'});
     }
-    vids.forEach(function(v,j){if(j!==i&&j!==old)v.pause()});
-    // text
+    if(inWork&&!LITE)loadSite(i);else{ready=false;vf.classList.remove('on')}
     if(instant){nm.textContent=s.name;}
     else{
       gsap.killTweensOf([nm,'#wtag','#wsector','#wdesc','#wtech span']);
@@ -160,18 +197,26 @@ __q(function(){
     $('#wtech').innerHTML=s.tech.map(function(t){return '<span>'+t+'</span>'}).join('');
     if(!instant){gsap.fromTo(['#wtag','#wsector','#wdesc'],{opacity:0,y:18},{opacity:1,y:0,duration:.7,stagger:.07,delay:.15,ease:'power3.out',overwrite:true});
       gsap.fromTo('#wtech span',{opacity:0,y:12},{opacity:1,y:0,duration:.5,stagger:.05,delay:.3,overwrite:true})}
-    // side peeks
     var pl=SITES[(i+N-1)%N],pr=SITES[(i+1)%N];
     peekl.style.backgroundImage='url('+IM('img/'+pl.k+'-poster')+')';peekr.style.backgroundImage='url('+IM('img/'+pr.k+'-poster')+')';
   }
+  // the frame only loads a site while the section is on screen, never in the background
+  var started=false;
   setSite(0,true);
-  gsap.ticker.add(function(){var v=vids[cur];if(v&&v.duration){vtime.style.transform='scaleX('+(v.currentTime/v.duration).toFixed(4)+')'}});
+  gsap.ticker.add(function(){
+    if(!ready||interactive||!inWork){return}
+    var t=(performance.now()-t0)/1000;
+    var p=reduce?0:curve2(t);
+    prog=p;
+    if(Math.abs(p-pSent)>.0004){pSent=p;post(p)}
+    vtime.style.transform='scaleX('+p.toFixed(4)+')';
+  });
 
   var px=0,py=0,tpx=0,tpy=0,loc=0,gp=0;
   addEventListener('pointermove',function(e){tpx=e.clientX/innerWidth-.5;tpy=e.clientY/innerHeight-.5});
   var st=ScrollTrigger.create({
     trigger:pin,start:'top top',end:'+='+(N*85)+'%',pin:true,scrub:true,
-    onToggle:function(s){inWork=s.isActive;if(!s.isActive){vids.forEach(function(v){v.pause()})}else if(cur>=0){play(cur)}},
+    onToggle:function(s){inWork=s.isActive;if(!s.isActive){unload()}else if(cur>=0&&!LITE){loadSite(cur)}},
     onUpdate:function(s){
       gp=s.progress;
       $('#wbar').style.transform='scaleX('+s.progress.toFixed(4)+')';
@@ -182,7 +227,8 @@ __q(function(){
   gsap.ticker.add(function(){
     px+=(tpx-px)*.06;py+=(tpy-py)*.06;
     var mob=isMobile();
-    var ry=(mob?0:px*16)+(loc-.5)*-14,rx=(mob?0:-py*8)+3;
+    var k=interactive?0:1;
+    var ry=((mob?0:px*16)+(loc-.5)*-14)*k,rx=((mob?0:-py*8)+3)*k;
     vstack.style.transform='rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg)';
     peekl.style.transform='translateX('+(-loc*30).toFixed(1)+'px) translateZ(-260px) rotateY(32deg) scale(.86)';
     peekr.style.transform='translateX('+(loc*30).toFixed(1)+'px) translateZ(-260px) rotateY(-32deg) scale(.86)';

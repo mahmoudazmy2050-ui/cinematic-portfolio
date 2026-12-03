@@ -1,0 +1,14 @@
+.v11{position:relative;z-index:3;font-family:Helvetica,Arial,sans-serif;color:#fff}
+.v11 h2{font-weight:700;font-size:clamp(2.2rem,7vw,4.6rem);margin:0 0 .3em;letter-spacing:-.02em;color:#fff!important;opacity:1!important}
+#bs{height:340vh;background:#000}
+.bs-p{position:sticky;top:0;height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.bs-n{font-size:clamp(6rem,26vw,16rem);font-weight:700;line-height:1;color:#16c9ae}
+.bs-pl{width:8px;margin:0 auto;background:#16c9ae;height:4px;border-radius:4px}
+.bs-w{height:30vh;display:flex;align-items:flex-end}
+#pk{background:#16c9ae;color:#000;padding:clamp(60px,10vw,110px) 0;text-align:center}
+#pk h2{color:#000!important}
+.pk-b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 12px}
+.pk-b button{font:inherit;font-weight:700;padding:12px 26px;border:2px solid #000;background:transparent;color:#000;border-radius:99px;cursor:pointer}
+.pk-b button.on{background:#000;color:#16c9ae}
+#pkO{font-size:1.3rem;max-width:34ch;margin:0 auto;min-height:3.6em;padding:0 14px}
+.lite #bs{height:auto}.lite .bs-p{position:relative;height:auto;padding:60px 0}

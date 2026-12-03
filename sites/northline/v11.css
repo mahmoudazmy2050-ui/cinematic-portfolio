@@ -1,0 +1,9 @@
+.v11{position:relative;z-index:3;font-family:"Helvetica Neue",Arial,sans-serif;color:#fff}
+.v11 h2{font-weight:800;letter-spacing:-.03em;font-size:clamp(2.2rem,7vw,4.4rem);margin:0 0 .5em;color:#0b0b0c!important;opacity:1!important}
+#np{height:360vh;background:#0b0b0c}.np-p{position:sticky;top:0;height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;overflow:hidden;padding:0 12px;background:var(--bg,#0b0b0c);transition:background .5s}
+.np-p small{letter-spacing:.2em;opacity:.7}.np-n{font-weight:900;letter-spacing:-.04em;text-transform:uppercase;font-size:clamp(3rem,15vw,10rem);line-height:.95}.np-d{font-size:1.4rem}
+#nc{background:#fff;color:#0b0b0c;padding:clamp(60px,10vw,110px) 14px;text-align:center}.nc-h,.nc-s,.nc-b{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}.v11 button{font:inherit;font-weight:700;padding:12px 20px;border:2px solid #0b0b0c;background:transparent;color:#0b0b0c;cursor:pointer;border-radius:0}.v11 button.on,#ncA{background:#0b0b0c;color:#fff}.nc-t{font-size:1.3rem;font-weight:700;margin-top:18px}
+.lite #np{height:auto}.lite .np-p{position:relative;height:auto;padding:60px 0}
+@media(max-width:700px){header nav{display:none}header{padding:16px 5vw}}
+
+@media(max-width:700px){.nav nav{display:none!important}.nav .brand{letter-spacing:.25em}}
