@@ -239,7 +239,7 @@ $$('.gh-row').forEach(function(r,i){gsap.from(r,{opacity:0,x:-60,duration:.9,del
 /* ---------- offer ---------- */
 (function(){
   var o={v:0},el=$('#pnum');
-  ScrollTrigger.create({trigger:'#offer',start:'top 65%',once:true,onEnter:function(){gsap.to(o,{v:5000,duration:2.2,ease:'power3.out',onUpdate:function(){el.textContent=Math.round(o.v)}})}});
+  ScrollTrigger.create({trigger:'#offer',start:'top 65%',once:true,onEnter:function(){gsap.to(o,{v:2962,duration:2.2,ease:'power3.out',onUpdate:function(){el.textContent=Math.round(o.v)}})}});
   $$('.incl .rv').forEach(function(e,i){gsap.to(e,{opacity:1,y:0,duration:.9,delay:i*.12,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 92%'}})});
   gsap.from('.price',{scale:.8,opacity:0,duration:1.4,ease:'power4.out',scrollTrigger:{trigger:'#offer',start:'top 75%'}});
 })();
