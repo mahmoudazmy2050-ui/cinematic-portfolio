@@ -1,0 +1,24 @@
+name: apply-update
+on:
+  push:
+    paths:
+      - 'payload-*.bin'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply payload
+        run: |
+          cat payload-*.bin > /tmp/p.tgz
+          tar xzf /tmp/p.tgz
+          if [ -f DELETED.txt ]; then xargs -r rm -rf < DELETED.txt; rm DELETED.txt; fi
+          rm -f payload-*.bin
+          git config user.name "naqsh-bot"
+          git config user.email "naqsh-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Showcase: real sites scrolling live in the frame (v28)"
+          git push
