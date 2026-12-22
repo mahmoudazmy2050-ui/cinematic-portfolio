@@ -1089,7 +1089,7 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
         if (id.length > 1 && $(id)) {
           e.preventDefault();
           closeMenu();
-          lenis.scrollTo(id, { offset: -88, duration: 1.5 });
+          lenis.scrollTo(id, { offset: 0, duration: 1.5 });
         }
       });
     });
@@ -1098,7 +1098,7 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
   }
   function scrollToEl(el) {
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: -88, duration: 1.4 }); else el.scrollIntoView({ behavior: 'smooth' });
+    if (lenis) lenis.scrollTo(el, { duration: 1.4 }); else el.scrollIntoView({ behavior: 'smooth' });
   }
 
   /* ---------- nav ---------- */
@@ -1492,10 +1492,5 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
   }
 })();
 </script>
-
-<!-- fx: مكتبة التأثيرات (زجاج سائل + أثر صور + كشاف) -->
-<style>.nav.solid{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important}</style>
-<script>window.FX_CFG={glassTarget:'.nav-in',glassInset:false,trailImages:['img/carmen-w0.jpg','img/dopa-w0.jpg','img/farn-w0.jpg','img/leb-w0.jpg','img/northline-w0.jpg','img/qimam-w0.jpg','img/store-w0.jpg','img/swirl-w0.jpg']};</script>
-<script src="fx.js" defer></script>
-<style>section[id]{scroll-margin-top:96px}</style></body>
+</body>
 </html>
