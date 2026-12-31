@@ -799,7 +799,7 @@ body.ready .hwin__inner{transform:rotate(-1.4deg) rotateY(-4deg) rotateX(1deg)}
       </div>
       <div class="ticket rev">
         <div>
-          <div class="price__num"><b data-count="3000">٣٠٠٠</b><span>جنيه</span></div>
+          <div class="price__num"><b data-count="3000">3000</b><span>جنيه</span></div>
           <div class="price__cur">للموقع الواحد — تسليم كامل، مش دفعة أولى.</div>
           <ul class="price__list"><li>تصميم مخصوص من الصفر، مش قالب متعدّل</li><li>نسخة عربية ونسخة إنجليزية</li><li>استضافة سنة كاملة على لينك باسمك</li><li>خدمة بعد البيع سنة: تعديلات ومتابعة</li><li>نموذج للمشروع قبل ما تدفع</li><li>تسليم على لينك شغال، جاهز تبعته لأي حد</li></ul>
         </div>
@@ -966,7 +966,7 @@ body.ready .hwin__inner{transform:rotate(-1.4deg) rotateY(-4deg) rotateX(1deg)}
   var numEl = document.querySelector('[data-count]');
   if (numEl) {
     var target = parseInt(numEl.getAttribute('data-count'), 10) || 0;
-    var arDigits = doc.getAttribute('lang') === 'ar';
+    var arDigits = false;
     var fmt = function (n) {
       var s = String(n);
       if (!arDigits) return s;

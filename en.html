@@ -966,7 +966,7 @@ body.ready .hwin__inner{transform:rotate(-1.4deg) rotateY(-4deg) rotateX(1deg)}
   var numEl = document.querySelector('[data-count]');
   if (numEl) {
     var target = parseInt(numEl.getAttribute('data-count'), 10) || 0;
-    var arDigits = doc.getAttribute('lang') === 'ar';
+    var arDigits = false;
     var fmt = function (n) {
       var s = String(n);
       if (!arDigits) return s;
